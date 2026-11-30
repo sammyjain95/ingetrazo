@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""Help ▸ About IngeTrazo, with the contributors rolling like film credits.
+"""Help ▸ About Zentrazo, with the contributors rolling like film credits.
 
 The list of people whose work is IN the program keeps growing — a
 draftsman's reports, a reviewer's drafting norms, a translation, the Mac
@@ -40,7 +40,7 @@ STARRED = frozenset({
 CONTRIBUTORS = [
     ("Pedro Caeiro",
      "Draftsman. Pull requests and dozens of issue reports from daily "
-     "drafting work: much of how IngeTrazo draws today.",
+     "drafting work: much of how Zentrazo draws today.",
      "https://github.com/pacaeiro"),
     ("Gabriel Rodríguez Arregin",
      "Architect. The units system, the Browser, Layers 2.0, the Solid "
@@ -51,7 +51,7 @@ CONTRIBUTORS = [
      "and the view as layered SVG.",
      "https://github.com/canalsecuario-blip"),
     ("Félix Riestra",
-     "The macOS package: IngeTrazo for Mac. Components that come apart "
+     "The macOS package: Zentrazo for Mac. Components that come apart "
      "(parts, cut list, exploded view) and the Extension API 2.",
      "https://github.com/felixriestra"),
     ("Rafael García Rodríguez",
@@ -512,7 +512,7 @@ def system_info(version: str, gl_line: str = "") -> str:
 
     from core.i18n import current_language
 
-    lines = [f"IngeTrazo {version} ({_build()})",
+    lines = [f"Zentrazo {version} ({_build()})",
              f"OS: {_os_name()} ({platform.machine()})",
              f"Python: {platform.python_version()}",
              f"Qt: {qVersion()}, PySide6: {PySide6.__version__}"]
@@ -561,7 +561,7 @@ def _os_name() -> str:
 class AboutDialog(QDialog):
     def __init__(self, parent, version: str, gl_line: str = "") -> None:
         super().__init__(parent)
-        self.setWindowTitle(tr("About IngeTrazo"))
+        self.setWindowTitle(tr("About Zentrazo"))
         self.setMinimumWidth(480)
         outer = QHBoxLayout(self)
         outer.setContentsMargins(18, 18, 18, 14)
@@ -598,7 +598,7 @@ class AboutDialog(QDialog):
         from core.update_check import RELEASES_PAGE
         news_text = tr("What's New")
         news = f" · <a href='{RELEASES_PAGE}'>{news_text}</a>"
-        para("<b style='font-size:15px'>IngeTrazo</b> "
+        para("<b style='font-size:15px'>Zentrazo</b> "
              f"{tr('Version')} {version}{news}{gl}<br>"
              f"{tr('Free 3D modeler for architecture, engineering and 3D design.')}<br>"
              f"{tr('Created by')} <b>Marco Sumari Tellez</b> — "
@@ -610,7 +610,7 @@ class AboutDialog(QDialog):
         para("<small><a href='https://github.com/ingelibre/ingetrazo-extensions'>"
              f"{tr('Thanks as well to all the authors of the extensions catalogue')}"
              "</a>.</small>")
-        para(f"<small>{tr('And thanks to everyone who tries IngeTrazo and reports what they find.')}</small>")
+        para(f"<small>{tr('And thanks to everyone who tries Zentrazo and reports what they find.')}</small>")
         para(f"<small>{tr('Licensed under GPL-3.0-or-later.')} · "
              "<a href='https://github.com/ingelibre/ingetrazo'>"
              "github.com/ingelibre/ingetrazo</a></small>")

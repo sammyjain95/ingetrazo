@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
 """The AI bridge's named tools — an agent works without ``run_python``.
 
-Marco, 19-11 (Xavi Montero's idea, IngeTrazo as a platform for agents):
+Marco, 19-11 (Xavi Montero's idea, Zentrazo as a platform for agents):
 an MCP client that does not allow arbitrary code must still be able to
 look at the document, move the camera, select, paint, open, save, import
 and export. Each ``_tool_<name>`` below is one order of the bridge
@@ -46,7 +46,7 @@ IMPORT_SUFFIXES = (".igz", ".dae", ".glb", ".gltf", ".skp", ".obj", ".stl",
 EXPORT_SUFFIXES = (".ifc", ".glb", ".usdz", ".usda", ".dae", ".stl", ".obj",
                    ".dxf")
 
-NO_GL = ("no OpenGL context: this IngeTrazo has nothing to render with "
+NO_GL = ("no OpenGL context: this Zentrazo has nothing to render with "
          "(a server started on the offscreen platform, or a machine without "
          "OpenGL 3.3). Start the server under a display — Xvfb, or a real "
          "one with the window minimised — to take screenshots and render "
@@ -56,7 +56,7 @@ NO_GL = ("no OpenGL context: this IngeTrazo has nothing to render with "
 def out_dir() -> Path:
     """Where the renders go when the agent names no file: the bridge's own
     folder in the system's temporary one, as ``screenshot`` always did."""
-    folder = Path(tempfile.gettempdir()) / "ingetrazo-ai"
+    folder = Path(tempfile.gettempdir()) / "zentrazo-ai"
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 
