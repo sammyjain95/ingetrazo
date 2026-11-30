@@ -10567,7 +10567,7 @@ class ComposerWindow(QMainWindow):
         from pathlib import Path
         from PySide6.QtCore import QStandardPaths
         base = (QStandardPaths.writableLocation(QStandardPaths.AppDataLocation)
-                or str(Path.home() / ".ingetrazo"))
+                or str(Path.home() / ".zentrazo"))
         d = Path(base) / "plantillas"
         d.mkdir(parents=True, exist_ok=True)
         return d
@@ -12785,7 +12785,7 @@ class ComposerWindow(QMainWindow):
         from pathlib import Path
         from PySide6.QtCore import QStandardPaths
         base = (QStandardPaths.writableLocation(QStandardPaths.AppDataLocation)
-                or str(Path.home() / ".ingetrazo"))
+                or str(Path.home() / ".zentrazo"))
         d = Path(base) / "cajetines"
         d.mkdir(parents=True, exist_ok=True)
         return d
@@ -15650,7 +15650,7 @@ class ComposerWindow(QMainWindow):
         if mod is None:
             QMessageBox.information(
                 self, tr("Print preview"),
-                tr("This build of IngeTrazo has no printing support "
+                tr("This build of Zentrazo has no printing support "
                    "(Qt's print module is missing), so the sheet cannot "
                    "be previewed or printed from here.\n\nExport PDF "
                    "gives you the same sheet, at its exact paper size, "
@@ -15683,7 +15683,7 @@ class ComposerWindow(QMainWindow):
             from PySide6.QtGui import QPagedPaintDevice
             writer.setPdfVersion(QPagedPaintDevice.PdfVersion_A1b)
             writer.setTitle(self.comp.name)
-            writer.setCreator("IngeTrazo")
+            writer.setCreator("Zentrazo")
         writer.setPageSize(QPageSize(getattr(QPageSize, self.comp.paper)))
         if self.comp.landscape:
             writer.setPageOrientation(QPageLayout.Landscape)
@@ -15773,7 +15773,7 @@ class ComposerWindow(QMainWindow):
         if mod is None and printer is None:
             QMessageBox.information(
                 parent or self, tr("Print all…"),
-                tr("This build of IngeTrazo has no printing support "
+                tr("This build of Zentrazo has no printing support "
                    "(Qt's print module is missing), so the sheets cannot "
                    "be printed from here.\n\nExport all (PDF) gives you "
                    "the same sheets, each at its exact paper size, ready "
