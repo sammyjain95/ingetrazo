@@ -1,10 +1,21 @@
 # Changelog
 
-All notable changes to IngeTrazo are documented here.
+All notable changes to Zentrazo are documented here. Zentrazo is a fork of
+IngeTrazo; entries below the fork entry describe IngeTrazo releases.
 Format inspired by [Keep a Changelog](https://keepachangelog.com); versions
 follow [SemVer](https://semver.org).
 
 ## [Unreleased]
+
+### Bifurcación Zentrazo — cambio de nombre de 0.6.4.2
+
+- **Zentrazo** es una bifurcación (fork) de IngeTrazo 0.6.4.2, de Marco Sumari
+  Tellez, con el mismo código y la misma licencia GPL-3.0-or-later. Sin
+  cambios de funcionalidad en esta entrada: solo el cambio de nombre.
+- El formato nativo pasa a ser `.ztz`; los documentos `.igz` existentes
+  siguen abriéndose.
+- El identificador Flatpak pasa a ser `com.zentrazo.Zentrazo`, y los
+  instaladores y paquetes pasan a llamarse Zentrazo.
 
 ## [0.6.4.2] — 2026-11-29
 

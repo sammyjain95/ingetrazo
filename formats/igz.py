@@ -1,6 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""Native IngeTrazo document format (``.igz``).
+"""Native Zentrazo document format (``.ztz``; legacy ``.igz`` still opens).
+
+New saves use ``.ztz``. A ``.igz`` file opens exactly as before: the
+reader sniffs the contents (ZIP magic vs plain JSON), never the
+extension, and the bytes on disk are unchanged — only the extension
+changed. The ``"igz_format"`` header key keeps its name for the same
+reason: renaming it would break every document already saved.
 
 Plain JSON, schema-versioned. Trivial to inspect, edit by hand, and diff
 in source control. Will grow as new entity types (faces, groups,
@@ -93,10 +99,41 @@ CURRENT_FORMAT = GEOMETRY_FORMAT   # the newest this build reads
 #: or 3 as described above; ``json`` is the plain-JSON layout for version
 #: control (always format 1 text, images in a sibling assets folder).
 SAVE_FORMATS = ("auto", "json")
+#: The native document extension for new saves; ``.igz`` stays readable
+#: (a legacy file opens unchanged — the reader sniffs contents, not the
+#: extension). The bytes on disk are identical either way: only the
+#: extension changed.
+NATIVE_EXTENSION = ".ztz"
+#: The legacy extension, kept for reading documents saved before the
+#: rebrand.
+LEGACY_EXTENSION = ".igz"
+#: Every suffix :func:`load_into` accepts as a native document.
+NATIVE_EXTENSIONS = (NATIVE_EXTENSION, LEGACY_EXTENSION)
+#: Qt file-dialog filters: a save offers only the new extension; an open
+#: lists it first, with the legacy one second. (The window owns the
+#: dialogs; these are the canonical strings it uses.)
+SAVE_FILE_FILTER = "Zentrazo document (*.ztz);;All files (*)"
+OPEN_FILE_FILTER = ("Zentrazo document (*.ztz);;"
+                    "IngeTrazo document (*.igz);;All files (*)")
+
+
+def is_native_document(path) -> bool:
+    """Whether ``path`` names a native document (``.ztz`` or legacy ``.igz``)."""
+    return Path(path).suffix.lower() in NATIVE_EXTENSIONS
+
+
+def ensure_native_extension(path) -> Path:
+    """``path`` with a native extension: a bare name gains ``.ztz``; a name
+    already ending in ``.ztz`` or legacy ``.igz`` is left alone (an explicit
+    legacy choice is honoured); any other suffix is replaced with ``.ztz``."""
+    p = Path(path)
+    if p.suffix.lower() in NATIVE_EXTENSIONS:
+        return p
+    return p.with_suffix(NATIVE_EXTENSION)
 #: The header mark of the plain-JSON layout: a document opened with it keeps
 #: it on an Automatic save (``Scene.saved_layout``).
 PLAIN_JSON_LAYOUT = "plain-json"
-#: The plain-JSON layout's sibling folder: ``Casa.igz`` → ``Casa.assets/``.
+#: The plain-JSON layout's sibling folder: ``Casa.ztz`` → ``Casa.assets/``.
 _ASSETS_SUFFIX = ".assets"
 #: The sub-folders of an assets folder the writer owns (and may prune): the
 #: container's member prefixes for textures and the photogrammetric survey.
@@ -1733,7 +1770,7 @@ def _read_document(path: Path, pump=None):
     except KeyError:
         archive.close()
         raise ValueError(
-            f"{path.name} is not an IngeTrazo document (no {_DOC_ENTRY}).")
+            f"{path.name} is not a Zentrazo document (no {_DOC_ENTRY}).")
     return data, archive
 
 
