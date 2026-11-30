@@ -3785,7 +3785,7 @@ class LayersPanel(QWidget):
         from pathlib import Path
         from PySide6.QtWidgets import QFileDialog
         path, _f = QFileDialog.getSaveFileName(
-            self, tr("Export .pat…"), "ingetrazo.pat",
+            self, tr("Export .pat…"), "zentrazo.pat",
             tr("Pattern files (*.pat)"))
         if not path:
             return
@@ -4077,7 +4077,7 @@ class LayersPanel(QWidget):
         from pathlib import Path
         from PySide6.QtWidgets import QFileDialog
         path, _f = QFileDialog.getSaveFileName(
-            self, tr("Export .lin…"), "ingetrazo.lin",
+            self, tr("Export .lin…"), "zentrazo.lin",
             tr("Line type files (*.lin)"))
         if not path:
             return

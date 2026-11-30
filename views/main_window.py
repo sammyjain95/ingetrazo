@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""IngeTrazo main window: toolbar, viewport, side panels, status bar.
+"""Zentrazo main window: toolbar, viewport, side panels, status bar.
 
 Owns the open document path and dispatches File menu actions (New, Open,
 Save, Save As) onto :mod:`formats.igz`.
@@ -103,7 +103,7 @@ from views.icons import tool_icon
 from views.viewport import Viewport
 
 
-IGZ_FILE_FILTER = "IngeTrazo document (*.igz);;All files (*)"
+IGZ_FILE_FILTER = igz_format.OPEN_FILE_FILTER
 
 # What each command does, for the status bar, the button tooltips and F3
 # (Blender's descriptions): a sentence, in English — ``tr`` translates it
@@ -130,7 +130,7 @@ _STYLE_TIPS = {
     "Wireframe": "Only the edges: the faces are not drawn.",
     "X-ray": "See-through faces, so the edges behind them show.",
 }
-_SAVE_TIP = ("Save the document — the model and every sheet — to its .igz "
+_SAVE_TIP = ("Save the document — the model and every sheet — to its .ztz "
              "file.")
 _OPEN_LOCATION_TIP = ("Open the folder that holds the project's file, with "
                       "the file picked out in it.")
@@ -556,7 +556,7 @@ FLOAT_AREA = Qt.DockWidgetArea.TopDockWidgetArea
 
 class _FloatingPanels(QMainWindow):
     """The side trays' own window while they float: the same panels, tabs,
-    «+» and gear, in a tool window over IngeTrazo that can go to another
+    «+» and gear, in a tool window over Zentrazo that can go to another
     screen. Its docks sit in its right area; MainWindow treats that as the
     side :data:`FLOAT_AREA`. Closing it docks the panels back."""
 
@@ -577,7 +577,7 @@ class _FloatingPanels(QMainWindow):
         # Its tab bars answer as the window's do (the gear's menu).
         self._window.panels_context_menu(self, event)
 
-    # Dragged by its title bar near a side of IngeTrazo, it docks there
+    # Dragged by its title bar near a side of Zentrazo, it docks there
     # (the side lights up as a dragged tab's does). The title bar is the
     # system's: Windows says when its drag starts and ends; elsewhere the
     # drag ends when the moves stop with no button down.
@@ -635,7 +635,7 @@ TOOLBARS_HIDDEN_BY_DEFAULT = ("terrain",)
 
 
 class MainWindow(QMainWindow):
-    """Top-level IngeTrazo window."""
+    """Top-level Zentrazo window."""
 
     def __init__(self, defer_extensions: bool = False) -> None:
         super().__init__()
@@ -736,7 +736,7 @@ class MainWindow(QMainWindow):
         self._documents: list = [self._doc]
         self._current_path: Optional[Path] = None
         # Name of an IMPORTED file (.skp/.dae) shown in the title until the
-        # model is saved as .igz — opening a .skp file natively should
+        # model is saved as .ztz — opening a .skp file natively should
         # read as opening THAT file (user request).
         self._import_name: Optional[str] = None
         #: An extension's workspace shown instead of the model, and the model
@@ -842,7 +842,7 @@ class MainWindow(QMainWindow):
         self._saved_version = self.viewport.scene.version
         self._wire_viewport(self.viewport)
 
-        # An .igz open in flight, a close that lands during it, and a
+        # A .ztz open in flight, a close that lands during it, and a
         # close that has been accepted for good (#1269).
         self._open_in_progress = False
         self._open_aborted = False
@@ -932,7 +932,7 @@ class MainWindow(QMainWindow):
             dev.button.connect(self._on_ndof_button)
         except Exception as exc:  # noqa: BLE001 — never block the window
             import sys as _sys
-            print(f"IngeTrazo: 3D mouse unavailable ({exc!r})",
+            print(f"Zentrazo: 3D mouse unavailable ({exc!r})",
                   file=_sys.stderr)
 
     def _on_ndof_motion(self, sample, dt: float) -> None:
@@ -2016,7 +2016,7 @@ class MainWindow(QMainWindow):
         copy_action = QAction(tr("Copy"), self)
         copy_action.setStatusTip(tr(
             "Keep a copy of the selection to paste here or in another "
-            "IngeTrazo window."))
+            "Zentrazo window."))
         copy_action.setShortcut(QKeySequence.Copy)
         copy_action.triggered.connect(lambda: self.viewport.copy_selection())
         edit_menu.addAction(copy_action)
@@ -2738,12 +2738,12 @@ class MainWindow(QMainWindow):
         help_menu.addAction(search_action)
         docs_action = QAction(tr("Documentation"), self)
         docs_action.setStatusTip(tr(
-            "Open the IngeTrazo documentation in the web browser."))
+            "Open the Zentrazo documentation in the web browser."))
         docs_action.triggered.connect(self._on_documentation)
         help_menu.addAction(docs_action)
         news_action = QAction(tr("What's New"), self)
         news_action.setStatusTip(tr(
-            "See what changed in each version of IngeTrazo."))
+            "See what changed in each version of Zentrazo."))
         news_action.setObjectName("whats_new")
         news_action.triggered.connect(self._on_whats_new)
         help_menu.addAction(news_action)
@@ -2751,7 +2751,7 @@ class MainWindow(QMainWindow):
         get_models_action = QAction(tr("Get more models and textures…"), self)
         get_models_action.setStatusTip(tr(
             "Free websites with models and textures that open in "
-            "IngeTrazo."))
+            "Zentrazo."))
         get_models_action.triggered.connect(self._on_get_models)
         help_menu.addAction(get_models_action)
         # Only as an AppImage: put a launcher in the menu, or take it away.
@@ -2774,12 +2774,12 @@ class MainWindow(QMainWindow):
         if not store_managed():
             updates_action = QAction(tr("Check for Updates…"), self)
             updates_action.setStatusTip(tr(
-                "See whether a newer version of IngeTrazo is out."))
+                "See whether a newer version of Zentrazo is out."))
             updates_action.triggered.connect(self._on_check_updates)
             help_menu.addAction(updates_action)
-        about_action = QAction(tr("About IngeTrazo"), self)
+        about_action = QAction(tr("About Zentrazo"), self)
         about_action.setStatusTip(tr(
-            "The version, the authors and the licence of IngeTrazo."))
+            "The version, the authors and the licence of Zentrazo."))
         about_action.triggered.connect(self._on_about)
         help_menu.addAction(about_action)
         # A letter typed in an open menu searches that menu (Blender 4).
@@ -4536,7 +4536,7 @@ class MainWindow(QMainWindow):
         QMessageBox.information(
             self,
             tr("Language changed"),
-            tr("Restart IngeTrazo to apply the new language."),
+            tr("Restart Zentrazo to apply the new language."),
         )
 
     # ---- Tools ▸ Inferences (#1410) -----------------------------------------
@@ -4652,7 +4652,7 @@ class MainWindow(QMainWindow):
         act.triggered.connect(self._on_open_plugins_folder)
         act = ext_menu.addAction(tr("Develop an extension…"))
         act.setStatusTip(tr(
-            "Open the guide to writing extensions for IngeTrazo."))
+            "Open the guide to writing extensions for Zentrazo."))
         act.triggered.connect(self._on_develop_plugin)
 
         # The app itself (main.py) defers the plugins' setup until the window
@@ -4692,7 +4692,7 @@ class MainWindow(QMainWindow):
         # ambiguity that silently disables the built-in key for both.
         taken = {a.shortcut().toString() for a in self.findChildren(QAction)
                  if not a.shortcut().isEmpty()}
-        # The tools that ship with IngeTrazo (Python Console, Model Info…)
+        # The tools that ship with Zentrazo (Python Console, Model Info…)
         # keep their keys whatever an extension's setup() asks for first:
         # with Point Cloud Splat installed, the console lost Ctrl+Shift+P
         # (extension bench, 10-10). Reserved here, granted to them below.
@@ -4884,7 +4884,7 @@ class MainWindow(QMainWindow):
     def _prepare_extension_restart(self) -> bool:
         if self._workspace is not None:
             QMessageBox.information(
-                self, tr("Restart IngeTrazo"),
+                self, tr("Restart Zentrazo"),
                 tr("Leave the extension workspace before restarting."))
             return False
         if self._current_path is None and self._import_name is not None:
@@ -4893,7 +4893,7 @@ class MainWindow(QMainWindow):
             self._on_save()
             return self._current_path is not None and not self._is_dirty()
         return self._confirm_discard(
-            tr("Restart IngeTrazo to apply extension changes?"))
+            tr("Restart Zentrazo to apply extension changes?"))
 
     def _launch_extension_restart(self) -> bool:
         from PySide6.QtCore import QProcess
@@ -4908,8 +4908,8 @@ class MainWindow(QMainWindow):
         self._save_window_settings()
         if not QProcess.startDetached(command[0], arguments):
             QMessageBox.warning(
-                self, tr("Restart IngeTrazo"),
-                tr("Could not restart IngeTrazo."))
+                self, tr("Restart Zentrazo"),
+                tr("Could not restart Zentrazo."))
             return False
         self._restart_confirmed = True
         self.close()
@@ -5000,7 +5000,7 @@ class MainWindow(QMainWindow):
 
     def _on_gl_ready(self, info: dict) -> None:
         """A viewport drawn on the CPU is the usual reason a Windows machine
-        reports IngeTrazo as unusably slow; say so where the user looks."""
+        reports Zentrazo as unusably slow; say so where the user looks."""
         if not info.get("supported", True):
             # Queued: initializeGL is still on the stack, and a modal loop
             # would run with that context current.
@@ -5008,15 +5008,15 @@ class MainWindow(QMainWindow):
             return
         if info.get("software"):
             self.statusBar().showMessage(tr(
-                "IngeTrazo is drawing with the software renderer ({renderer}): "
+                "Zentrazo is drawing with the software renderer ({renderer}): "
                 "the viewport will be slow. Update the graphics driver, or "
-                "assign IngeTrazo to the high-performance GPU in Windows "
+                "assign Zentrazo to the high-performance GPU in Windows "
                 "graphics settings.", renderer=info.get("renderer", "")), 30000)
         elif QCoreApplication.instance().property("gpu_pref") == "set":
             # First run on Windows: the preference was just written, and
             # Windows applies it to the next process, not this one.
             self.statusBar().showMessage(tr(
-                "IngeTrazo asked Windows for the high-performance GPU; it "
+                "Zentrazo asked Windows for the high-performance GPU; it "
                 "applies the next time you open the program."), 20000)
 
     def _warn_gl_unsupported(self, info: dict) -> None:
@@ -5027,10 +5027,10 @@ class MainWindow(QMainWindow):
             return
         self._gl_unsupported_shown = True
         QMessageBox.critical(self, tr("OpenGL 3.3 not available"), tr(
-            "IngeTrazo needs OpenGL 3.3, but this computer only offers "
+            "Zentrazo needs OpenGL 3.3, but this computer only offers "
             "OpenGL {version} ({renderer}). The viewport stays empty.\n\n"
             "Update the graphics driver from the NVIDIA, AMD or Intel "
-            "website. On a laptop with two graphics chips, assign IngeTrazo "
+            "website. On a laptop with two graphics chips, assign Zentrazo "
             "to the high-performance GPU (Windows: Settings ▸ System ▸ "
             "Display ▸ Graphics) and start it again.",
             version=info.get("version", ""), renderer=info.get("renderer", "")))
@@ -5066,11 +5066,11 @@ class MainWindow(QMainWindow):
         new_action.triggered.connect(self._on_new)
         actions.append(new_action)
 
-        # A second IngeTrazo beside this one: each window is its own
+        # A second Zentrazo beside this one: each window is its own
         # document, and Copy/Paste now crosses between them (issue #76).
         window_action = QAction(tr("New Window"), self)
         window_action.setStatusTip(tr(
-            "Open another IngeTrazo window with its own document; copy "
+            "Open another Zentrazo window with its own document; copy "
             "and paste work between them."))
         window_action.setShortcut(QKeySequence("Ctrl+Shift+N"))
         window_action.triggered.connect(self._on_new_window)
@@ -5078,7 +5078,7 @@ class MainWindow(QMainWindow):
 
         open_action = QAction(tr("Open…"), self)
         open_action.setStatusTip(tr(
-            "Open an IngeTrazo document (.igz) in a tab of its own."))
+            "Open a Zentrazo document (.ztz) in a tab of its own."))
         open_action.setShortcut(QKeySequence.Open)
         open_action.triggered.connect(self._on_open)
         actions.append(open_action)
@@ -5124,8 +5124,8 @@ class MainWindow(QMainWindow):
         # goes out — the flat list had import/export items scattered.
         import_menu = QMenu(tr("Import"), self)
         for label, tip, handler in (
-            (tr("IngeTrazo document as component (.igz)…"),
-             tr("Bring another IngeTrazo document in as one component, "
+            (tr("Zentrazo document as component (.ztz)…"),
+             tr("Bring another Zentrazo document in as one component, "
                 "placed with a click."),
              self._on_import_igz),
             (tr("SKP (.skp)…"),
@@ -5282,7 +5282,7 @@ class MainWindow(QMainWindow):
 
         quit_action = QAction(tr("Quit"), self)
         quit_action.setStatusTip(tr(
-            "Close IngeTrazo, offering to save what has not been saved."))
+            "Close Zentrazo, offering to save what has not been saved."))
         quit_action.setShortcut(QKeySequence.Quit)
         quit_action.triggered.connect(self.close)
         actions.append(quit_action)
@@ -6053,7 +6053,7 @@ class MainWindow(QMainWindow):
                  if getattr(self, "_current_path", None) else "")
         path, _ = file_dialogs.getOpenFileName(
             self, tr("Components from File"), start,
-            tr("IngeTrazo document (*.igz)"))
+            tr(igz_format.OPEN_FILE_FILTER))
         if not path:
             return
         try:
@@ -6942,7 +6942,7 @@ class MainWindow(QMainWindow):
         - with more than :attr:`EXT_MENU_INLINE` extensions (or always, if
           the user asked for it), each one goes into the submenu of its
           catalog category — Architecture ▸, Drawing ▸… The tools built
-          into IngeTrazo, and any extension the catalog does not know,
+          into Zentrazo, and any extension the catalog does not know,
           stay at the top."""
         mode = self.extension_menu_mode()
         if mode == "flat":
@@ -7045,7 +7045,7 @@ class MainWindow(QMainWindow):
     def _extension_catalog(self) -> dict:
         """``{id: (name in the app's language, tags)}`` of the catalog the
         extension manager last saw, and of the extensions that ship with
-        IngeTrazo (read once)."""
+        Zentrazo (read once)."""
         cat = self.__dict__.get("_ext_catalog_info")
         if cat is None:
             cat = {}
@@ -7091,7 +7091,7 @@ class MainWindow(QMainWindow):
             "restart", name, "failed adding" if failed else "was slow adding")
         self.statusBar().showMessage(tr(
             "The extension «{name}» failed in the right-click menu and is "
-            "left out of it until IngeTrazo restarts. Update it or turn it "
+            "left out of it until Zentrazo restarts. Update it or turn it "
             "off in the Extension manager.", name=name), 15000)
 
     def _extension_name(self, key: str) -> str:
@@ -8224,7 +8224,7 @@ class MainWindow(QMainWindow):
         return o, n
 
     def _sync_foreign_clipboard(self) -> None:
-        # A copy made in ANOTHER IngeTrazo window wins over this window's
+        # A copy made in ANOTHER Zentrazo window wins over this window's
         # older one, as a system clipboard does (issue #76).
         from formats import clip as clip_transfer
         try:
@@ -9329,7 +9329,7 @@ class MainWindow(QMainWindow):
 
     @staticmethod
     def _new_window_command() -> list[str]:
-        """How to start another IngeTrazo from this one. Each package needs
+        """How to start another Zentrazo from this one. Each package needs
         its own way: the AppImage's mount and the Flatpak sandbox both go
         away with the process that owns them, so the new window must get
         its own rather than run from ours."""
@@ -9713,7 +9713,7 @@ class MainWindow(QMainWindow):
     # ---- every project closed: the empty area (views/empty_area.py) --------
     #: What a file dropped on the empty area may be, besides an extension's
     #: own types (``open_path``).
-    OPENABLE = (".igz", ".dae", ".skp", ".dxf", ".dwg")
+    OPENABLE = (".ztz", ".igz", ".dae", ".skp", ".dxf", ".dwg")
 
     def _openable_suffixes(self) -> tuple:
         extra = tuple(s for s in getattr(self, "file_openers", {})
@@ -10655,7 +10655,7 @@ class MainWindow(QMainWindow):
         cmd = self._new_window_command()
         if not QProcess.startDetached(cmd[0], cmd[1:]):
             QMessageBox.warning(self, tr("New Window"),
-                                tr("Could not start another IngeTrazo window."))
+                                tr("Could not start another Zentrazo window."))
 
     def _on_new(self) -> None:
         """File ▸ New: a new project in a tab of its own (#1066). An
@@ -10700,14 +10700,14 @@ class MainWindow(QMainWindow):
         copy came from."""
         from core import autosave
         folder = autosave.discarded_dir()
-        if not any(folder.glob("*.igz")):
+        if not any(folder.glob("*.ztz")) and not any(folder.glob("*.igz")):
             QMessageBox.information(
                 self, tr("Recover a discarded auto-save…"),
                 tr("No discarded auto-saved copies yet."))
             return
         chosen, _ = file_dialogs.getOpenFileName(
             self, tr("Recover a discarded auto-save…"), str(folder),
-            tr("IngeTrazo auto-saves (*.igz)"))
+            tr("Zentrazo auto-saves (*.ztz);;IngeTrazo auto-saves (*.igz)"))
         if not chosen:
             return
         if not self.open_path(Path(chosen)):
@@ -10731,7 +10731,7 @@ class MainWindow(QMainWindow):
     def _remember_recent(self, path) -> None:
         """Put ``path`` at the top of File ▸ Open Recent (native documents
         only: an import is not a document you reopen)."""
-        if path is None or Path(path).suffix.lower() != ".igz":
+        if path is None or Path(path).suffix.lower() not in {".ztz", ".igz"}:
             return
         key = str(Path(path).resolve())
         recent = [x for x in self._recent_paths() if x != key]
@@ -10773,7 +10773,7 @@ class MainWindow(QMainWindow):
         self.viewport.end_group_edit()
         path_str, _ = file_dialogs.getOpenFileName(
             self,
-            tr("Open IngeTrazo document"),
+            tr("Open Zentrazo document"),
             "",
             tr(IGZ_FILE_FILTER),
         )
@@ -10785,9 +10785,10 @@ class MainWindow(QMainWindow):
         """Open a document at ``path`` (File dialog, CLI argument, or the OS
         file association's double-click all land here).
 
-        ``.igz`` is our native format; ``.dae``/``.skp`` are the interchange
+        ``.ztz`` is our native format (``.igz`` files from IngeTrazo still
+        open); ``.dae``/``.skp`` are the interchange
         formats we also register in the desktop entry, so double-clicking one
-        imports it rather than failing to parse it as an IngeTrazo document.
+        imports it rather than failing to parse it as a Zentrazo document.
         An extension may claim a suffix of its own
         (``ExtensionApp.add_file_opener``); anything else needs the model,
         so a workspace in front of it is left first."""
@@ -10984,7 +10985,7 @@ class MainWindow(QMainWindow):
         return True
 
     def _on_open_bar_closed(self) -> None:
-        """The progress bar of an .igz open was closed (its X, Esc) while
+        """The progress bar of a .ztz open was closed (its X, Esc) while
         the file was coming in: the same as closing the window then (#1269)
         — the load unwinds and the window closes. Once the load is over,
         the bar closing on its own means nothing."""
@@ -11043,19 +11044,17 @@ class MainWindow(QMainWindow):
             return
         self._end_group_edits()
         default_name = (
-            self._current_path.name if self._current_path is not None else "untitled.igz"
+            self._current_path.name if self._current_path is not None else "untitled.ztz"
         )
         path_str, _ = file_dialogs.getSaveFileName(
             self,
-            tr("Save IngeTrazo document"),
+            tr("Save Zentrazo document"),
             default_name,
-            tr(IGZ_FILE_FILTER),
+            tr(igz_format.SAVE_FILE_FILTER),
         )
         if not path_str:
             return
-        path = Path(path_str)
-        if path.suffix.lower() != ".igz":
-            path = path.with_suffix(".igz")
+        path = igz_format.ensure_native_extension(Path(path_str))
         self._do_save(path)
 
     def _end_group_edits(self) -> None:
@@ -11067,7 +11066,7 @@ class MainWindow(QMainWindow):
     #: saves when set (``--save-format`` without a window); None follows it.
     save_format_override: str | None = None
     #: Overrides Preferences ▸ General ▸ backup when set: a window-less run
-    #: saving into a Git checkout must not leave ``.igz.bak`` files there.
+    #: saving into a Git checkout must not leave ``.ztz.bak`` files there.
     backup_override: bool | None = None
 
     def save_format(self) -> str:
@@ -11482,7 +11481,7 @@ class MainWindow(QMainWindow):
         dlg = QDialog(self)
         dlg.setWindowTitle(tr("3D Text"))
         form = QFormLayout(dlg)
-        text_edit = QLineEdit(params.get("text") or tr("IngeTrazo"))
+        text_edit = QLineEdit(params.get("text") or tr("Zentrazo"))
         text_edit.selectAll()
         form.addRow(tr("Text:"), text_edit)
         font_box = QFontComboBox()
@@ -11641,7 +11640,7 @@ class MainWindow(QMainWindow):
     def _on_get_models(self) -> None:
         QMessageBox.information(
             self, tr("Get more models and textures"),
-            tr("Free sources that open directly in IngeTrazo:") + "<br><br>"
+            tr("Free sources that open directly in Zentrazo:") + "<br><br>"
             "<b>Poly Haven</b> — <a href='https://polyhaven.com'>"
             "polyhaven.com</a> " + tr("(CC0: models OBJ and PBR textures)")
             + "<br><b>ambientCG</b> — <a href='https://ambientcg.com'>"
@@ -11884,9 +11883,9 @@ class MainWindow(QMainWindow):
         self._report_import(path.name, moved.get("offset"))
         return True
 
-    # ---- SKP import: IngeTrazo's own reader (formats/skp.py) -----------------
+    # ---- SKP import: Zentrazo's own reader (formats/skp.py) -----------------
     def import_skp_path(self, skp: Path) -> bool:
-        """Import ``skp`` with IngeTrazo's own pure-Python reader (offline,
+        """Import ``skp`` with Zentrazo's own pure-Python reader (offline,
         no Wine, no external converter -- see ``formats/skp.py``). A file it
         cannot read is reported, with the way around it (export COLLADA or
         OBJ from the original program)."""
@@ -11938,11 +11937,11 @@ class MainWindow(QMainWindow):
                 return True
             dlg.close()   # the reader could not read it: said below
 
-        # No converter behind this: IngeTrazo reads .skp with its own
+        # No converter behind this: Zentrazo reads .skp with its own
         # reader only.
         QMessageBox.warning(
             self, tr("Import SKP"),
-            tr("IngeTrazo could not read {name} with its built-in .skp "
+            tr("Zentrazo could not read {name} with its built-in .skp "
                "reader.\n\nOpen it in the program it came from and export "
                "it as COLLADA (.dae) or OBJ, then import that file here.",
                name=skp.name))
@@ -12021,36 +12020,36 @@ class MainWindow(QMainWindow):
         return OBJ_UNITS[key]
 
     def _on_import_igz(self) -> None:
-        """Bring another IngeTrazo document in as ONE component, placed
+        """Bring another Zentrazo document in as ONE component, placed
         with a click — the classic import of a .skp. Furniture drawn in its
         own file (a pergola, an arch, a lamp post) lands in the plaza with
         its groups, materials and layers intact (see :mod:`core.insert`)."""
         start = (str(self._current_path.parent)
                  if self._current_path is not None else "")
         path_str, _ = file_dialogs.getOpenFileName(
-            self, tr("Import IngeTrazo document"), start, IGZ_FILE_FILTER)
+            self, tr("Import Zentrazo document"), start, IGZ_FILE_FILTER)
         if not path_str:
             return
         path = Path(path_str)
         if (self._current_path is not None
                 and path.resolve() == self._current_path.resolve()):
             QMessageBox.warning(
-                self, tr("Import IngeTrazo document"),
+                self, tr("Import Zentrazo document"),
                 tr("That is the document you are editing."))
             return
         try:
             comp = self.import_igz_path(path)
         except Exception as exc:  # noqa: BLE001
             QMessageBox.critical(
-                self, tr("Import IngeTrazo document failed"), str(exc))
+                self, tr("Import Zentrazo document failed"), str(exc))
             return
         if comp is None:
             QMessageBox.warning(
-                self, tr("Import IngeTrazo document"),
+                self, tr("Import Zentrazo document"),
                 tr("“{name}” has no geometry.", name=path.name))
 
     def import_igz_path(self, path, at=None):
-        """Insert the IngeTrazo document at ``path`` as ONE component,
+        """Insert the Zentrazo document at ``path`` as ONE component,
         without a file dialog — for extensions and scripts (issue #179,
         a palette that inserts components as the mouse moves).
 
@@ -12088,7 +12087,7 @@ class MainWindow(QMainWindow):
     # ---- My Library (#1088, #354): your own folders of components -------
     def insert_library_file(self, path) -> None:
         """A double click in «My Library»: the file's component follows the
-        cursor and a click drops it, as File ▸ Import ▸ IngeTrazo does."""
+        cursor and a click drops it, as File ▸ Import ▸ Zentrazo does."""
         path = Path(path)
         title = tr("My Library")
         if (self._current_path is not None
@@ -13710,11 +13709,11 @@ class MainWindow(QMainWindow):
 
     def _update_title(self) -> None:
         if self.__dict__.get("_empty_on"):
-            self.setWindowTitle("IngeTrazo")
+            self.setWindowTitle("Zentrazo")
             return
         marker = " *" if self._is_dirty() else ""
         if self._workspace is not None:
-            self.setWindowTitle(f"IngeTrazo — {self._workspace.title()}{marker}")
+            self.setWindowTitle(f"Zentrazo — {self._workspace.title()}{marker}")
             return
         if self._current_path is not None:
             name = self._current_path.name
@@ -13722,7 +13721,7 @@ class MainWindow(QMainWindow):
             name = self._import_name
         else:
             name = tr("Untitled")
-        self.setWindowTitle(f"IngeTrazo — {name}{marker}")
+        self.setWindowTitle(f"Zentrazo — {name}{marker}")
         self._update_tab()
         # The composer has a taskbar button of its own: it names the model.
         composer = getattr(self, "_composer", None)
@@ -13812,7 +13811,7 @@ class MainWindow(QMainWindow):
         if len(dirty) == 1:
             if dirty[0] is not self._doc:
                 self.activate_document(dirty[0])
-            return self._confirm_discard(tr("Quit IngeTrazo?"))
+            return self._confirm_discard(tr("Quit Zentrazo?"))
         names = "\n".join("• " + d.display_name() for d in dirty)
         box = QMessageBox(
             QMessageBox.Question, tr("Unsaved changes"),
