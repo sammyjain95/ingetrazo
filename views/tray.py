@@ -1814,7 +1814,7 @@ class ComponentsPanel(QWidget):
         # library drawn from a file of one's own.
         from_file = QPushButton(tr("Components from File…"))
         from_file.setToolTip(tr(
-            "Add the components of another IngeTrazo document to this "
+            "Add the components of another Zentrazo document to this "
             "list, kept in the file and ready to place or swap in"))
         from_file.clicked.connect(window._on_components_from_file)
         lay.addWidget(from_file)
@@ -3187,7 +3187,7 @@ class MaterialsPanel(QWidget):
         start = str(Path.home() / f"{file_stem(name)}{EXTENSION}")
         path, _ = file_dialogs.getSaveFileName(
             self, tr("Export material"), start,
-            tr("IngeTrazo material (*.igmat)"))
+            tr("Zentrazo material (*.igmat)"))
         if not path:
             return
         if not path.lower().endswith(EXTENSION):
@@ -3202,7 +3202,7 @@ class MaterialsPanel(QWidget):
 
     def _on_import_material(self) -> None:
         """Import…: the file's first material becomes the active paint; all
-        of them go into «Recent». An IngeTrazo ``.igmat`` or an
+        of them go into «Recent». A Zentrazo ``.igmat`` or an
         ``.skm`` (#1482)."""
         from PySide6.QtWidgets import QMessageBox
         from formats.igmat import MaterialFileError, load_materials
@@ -3210,7 +3210,7 @@ class MaterialsPanel(QWidget):
         path, _ = file_dialogs.getOpenFileName(
             self, tr("Import material"), str(Path.home()),
             ";;".join((tr("Material files (*.igmat *.skm)"),
-                       tr("IngeTrazo material (*.igmat)"),
+                       tr("Zentrazo material (*.igmat)"),
                        tr("SKM material (*.skm)"))))
         if not path:
             return
