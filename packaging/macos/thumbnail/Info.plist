@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- The thumbnail extension's own Info.plist (ThumbnailProvider.swift).
-     build.sh fills in the version. It names the type the app exports for
-     .igz (ingetrazo.spec, UTExportedTypeDeclarations): change both together. -->
+     build.sh fills in the version. It names the types the app exports for
+     .ztz (zentrazo.spec, UTExportedTypeDeclarations): change both together.
+     Legacy .igz files keep their type so old documents still thumbnail. -->
 <plist version="1.0">
 <dict>
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>IngeTrazo Thumbnail</string>
+    <string>Zentrazo Thumbnail</string>
     <key>CFBundleExecutable</key>
-    <string>IngeTrazoThumbnail</string>
+    <string>ZentrazoThumbnail</string>
     <key>CFBundleIdentifier</key>
-    <string>com.ingetrazo.IngeTrazo.Thumbnail</string>
+    <string>com.zentrazo.Zentrazo.Thumbnail</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>IngeTrazoThumbnail</string>
+    <string>ZentrazoThumbnail</string>
     <key>CFBundlePackageType</key>
     <string>XPC!</string>
     <key>CFBundleShortVersionString</key>
@@ -35,7 +36,8 @@
         <dict>
             <key>QLSupportedContentTypes</key>
             <array>
-                <string>com.ingetrazo.igz</string>
+                <string>com.zentrazo.ztz</string>
+                <string>com.zentrazo.igz</string>
             </array>
             <key>QLThumbnailMinimumDimension</key>
             <integer>0</integer>
@@ -43,7 +45,7 @@
         <key>NSExtensionPointIdentifier</key>
         <string>com.apple.quicklook.thumbnail</string>
         <key>NSExtensionPrincipalClass</key>
-        <string>IngeTrazoThumbnail.ThumbnailProvider</string>
+        <string>ZentrazoThumbnail.ThumbnailProvider</string>
     </dict>
 </dict>
 </plist>

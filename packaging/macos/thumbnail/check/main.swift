@@ -4,13 +4,13 @@
 // The extension's reading, from the command line, for the tests
 // (tests/test_macos_igz_thumbnail.py):
 //
-//     igz-thumbnail-check document.igz out.png [drawn.png]
+//     ztz-thumbnail-check document.ztz out.png [drawn.png]
 //
 // Writes the bytes the extension would show and prints the decoded size;
 // exits 1 when the extension would show the document icon instead. With
 // drawn.png, also draws the picture as the extension does into a context
 // twice its size, as a Retina thumbnail is, and writes that.
-// Built with ../ThumbnailProvider.swift and ../IgzThumbnail.swift.
+// Built with ../ThumbnailProvider.swift and ../ZtzThumbnail.swift.
 
 import CoreGraphics
 import Foundation
@@ -18,11 +18,11 @@ import ImageIO
 
 let args = CommandLine.arguments
 guard args.count == 3 || args.count == 4 else {
-    FileHandle.standardError.write("usage: igz-thumbnail-check document.igz out.png [drawn.png]\n".data(using: .utf8)!)
+    FileHandle.standardError.write("usage: ztz-thumbnail-check document.ztz out.png [drawn.png]\n".data(using: .utf8)!)
     exit(2)
 }
 let url = URL(fileURLWithPath: args[1])
-guard let png = IgzThumbnail.png(at: url), let image = ThumbnailProvider.picture(at: url) else {
+guard let png = ZtzThumbnail.png(at: url), let image = ThumbnailProvider.picture(at: url) else {
     print("none")
     exit(1)
 }

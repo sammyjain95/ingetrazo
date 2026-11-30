@@ -6,7 +6,7 @@ The realisation of invariant #5 (AI-native): the agent generates RECIPES of
 actions over the deterministic engine, never raw meshes. The «AI» tab of
 the side tray (section "AI bridge (MCP)", or Extensions ▸ AI Bridge (MCP))
 starts a localhost-only TCP server; the companion
-``scripts/ingetrazo_mcp.py`` bridges it to Claude Code / Claude Desktop as
+``scripts/zentrazo_mcp.py`` bridges it to Claude Code / Claude Desktop as
 an MCP server. The usual pattern for app MCP bridges (a TCP server inside
 the app + an MCP process outside), with three legs up:
 
@@ -20,7 +20,7 @@ the app + an MCP process outside), with three legs up:
 - Named tools with a schema (``views/bridge_tools.py``: scene info,
   layers, scenes, camera, selection, materials, sheets, open / save /
   import / export) for the clients that do not allow ``run_python``; and
-  ``ingetrazo --server`` runs all of it without a window (main.py).
+  ``zentrazo --server`` runs all of it without a window (main.py).
 
 Protocol (framed for the bridge, not for humans): newline-delimited JSON on
 an automatically assigned loopback port (``INGETRAZO_AI_PORT`` can pin it).
@@ -61,7 +61,7 @@ _REFUSED = b'{"id": null, "ok": false, "error": "not a bridge request; closing"}
 #: "timed out on the UI thread", in seconds. Large documents rendered in
 #: software (``--headless`` in a container, Mesa llvmpipe) can need longer
 #: for ``export_sheets`` / ``export_pdf``: ``INGETRAZO_AI_TIMEOUT`` raises it.
-#: ``scripts/ingetrazo_mcp.py`` reads the same variable and waits a little
+#: ``scripts/zentrazo_mcp.py`` reads the same variable and waits a little
 #: longer, so the bridge's own answer arrives before the client gives up.
 DEFAULT_CALL_TIMEOUT = 180.0
 
@@ -155,7 +155,7 @@ class _Bridge(BridgeTools, QObject):
 
     # ---- Lifecycle ----------------------------------------------------------
     def start(self, port: int | None = None) -> int:
-        """Listen on loopback, on ``port`` (``ingetrazo --server --port``),
+        """Listen on loopback, on ``port`` (````zentrazo --server --port````),
         else ``INGETRAZO_AI_PORT``, else a free port (0, #892): each window
         publishes its own discovery record for the MCP client. 0 picks any
         free port — :attr:`port` says which. Raises OSError when it cannot."""
@@ -178,7 +178,7 @@ class _Bridge(BridgeTools, QObject):
             self._stop = threading.Event()
             self._thread = threading.Thread(
                 target=self._serve, args=(srv, self._stop),
-                name="ingetrazo-ai-bridge", daemon=True)
+                name="zentrazo-ai-bridge", daemon=True)
             self._thread.start()
         except Exception:
             self._stop.set()
@@ -336,7 +336,7 @@ class _Bridge(BridgeTools, QObject):
             # A call delivered by an event loop nested in the previous one
             # (something it ran is still waiting): never run inside it.
             job["reply"] = {"id": req.get("id"), "ok": False, "error":
-                            "IngeTrazo is still running the previous call"}
+                            "Zentrazo is still running the previous call"}
             job["done"].set()
             return
         self._busy = True
@@ -425,7 +425,7 @@ class _Bridge(BridgeTools, QObject):
         nothing changed. Refused under ``--no_mcp_python``."""
         if not self.allow_python:
             raise PermissionError(
-                "run_python is disabled in this IngeTrazo (--no_mcp_python); "
+                "run_python is disabled in this Zentrazo (--no_mcp_python); "
                 "use the named tools")
         from core.ai import run_transactional
         return run_transactional(self._viewport, code, self._scope)
@@ -512,7 +512,7 @@ class _Bridge(BridgeTools, QObject):
         known = (".igz", ".dae", ".skp", ".dxf", ".dwg",
                  *getattr(win, "file_openers", {}))
         if suffix not in known:
-            raise ValueError(f"IngeTrazo does not open {suffix!r} files; "
+            raise ValueError(f"Zentrazo does not open {suffix!r} files; "
                              "one of " + ", ".join(known)
                              + " (import_file takes more)")
         if win._is_dirty() and not discard_changes:
@@ -536,11 +536,11 @@ class _Bridge(BridgeTools, QObject):
     def _tool_save_document(self, path: str | None = None,
                             format: str | None = None) -> dict:  # noqa: A002
         """File ▸ Save — or, with ``path``, Save As (``.igz``) — in the
-        format asked, else the one IngeTrazo was told to use. Only when the
+        format asked, else the one Zentrazo was told to use. Only when the
         user allowed it."""
         if not self.saving_allowed():
             raise PermissionError(
-                "saving over the bridge is off: start IngeTrazo with "
+                "saving over the bridge is off: start Zentrazo with "
                 "--allow-save, or tick «Allow the agent to save the "
                 "document» in the AI tab")
         w = self._window()
@@ -648,11 +648,11 @@ class _Bridge(BridgeTools, QObject):
                 "width": width, "height": height}
 
     def _tool_shutdown(self, discard_changes: bool = False) -> dict:
-        """End IngeTrazo — only when started with ``--allow-shutdown``.
+        """End Zentrazo — only when started with ``--allow-shutdown``.
         Refused with unsaved changes unless ``discard_changes``."""
         if not self.allow_shutdown:
             raise PermissionError(
-                "shutdown over the bridge is off: start IngeTrazo with "
+                "shutdown over the bridge is off: start Zentrazo with "
                 "--allow-shutdown")
         w = self._window()
         dirty = getattr(w, "_doc_is_dirty", None)
@@ -678,9 +678,9 @@ class _Bridge(BridgeTools, QObject):
 def mcp_command(platform: str | None = None, frozen: bool | None = None,
                 executable: str | None = None, root: Path | None = None,
                 env: dict | None = None) -> list[str]:
-    """The command an MCP client must run to reach this IngeTrazo — the
+    """The command an MCP client must run to reach this Zentrazo — the
     packaged app carries the server, so nobody needs Python installed:
-    ``ingetrazo-mcp.exe`` beside the app on Windows, ``<ingetrazo> --mcp``
+    ``zentrazo-mcp.exe`` beside the app on Windows, ``<zentrazo> --mcp``
     for the Linux/macOS packages, and the script itself from a checkout.
 
     The Linux packages need the command that is valid FROM THE HOST and
@@ -707,11 +707,11 @@ def mcp_command(platform: str | None = None, frozen: bool | None = None,
     if frozen:
         exe = PathOf(executable)
         if windows:
-            return [str(exe.with_name("ingetrazo-mcp.exe"))]
+            return [str(exe.with_name("zentrazo-mcp.exe"))]
         return [str(exe), "--mcp"]
     root = PathOf(str(root or Path(__file__).resolve().parents[1]))
     python = "python" if windows else "python3"
-    return [python, str(root / "scripts" / "ingetrazo_mcp.py")]
+    return [python, str(root / "scripts" / "zentrazo_mcp.py")]
 
 
 def desktop_config_path(platform: str | None = None) -> str:
@@ -735,7 +735,7 @@ OTHER_CLIENTS = (
     # its successor for individuals is Antigravity CLI (`agy`), which reads
     # this file (Marco hit the shutdown notice on 2026-09-21).
     ("Antigravity CLI (Google)", "~/.gemini/config/mcp_config.json"),
-    ("Codex CLI", "~/.codex/config.toml  ([mcp_servers.ingetrazo])"),
+    ("Codex CLI", "~/.codex/config.toml  ([mcp_servers.zentrazo])"),
 )
 
 
@@ -762,7 +762,7 @@ def connect_instructions(port: int, platform: str | None = None, **kw) -> str:
     server = {"command": cmd[0], "args": cmd[1:]}
     if client_env:
         server["env"] = client_env
-    config = {"mcpServers": {"ingetrazo": server}}
+    config = {"mcpServers": {"zentrazo": server}}
     others = "\n".join(f"    {name}: {path}" for name, path in OTHER_CLIENTS)
     return (
         tr("The AI bridge is listening on 127.0.0.1:{port}. Connect ANY MCP "
@@ -770,15 +770,15 @@ def connect_instructions(port: int, platform: str | None = None, **kw) -> str:
            "Cursor, VS Code, Windsurf, Antigravity CLI, Codex CLI…", port=port)
         + "\n\n"
         + tr("Claude Code (in a terminal):") + "\n"
-        + f"    claude mcp add ingetrazo{env_options} -- {quoted}\n\n"
+        + f"    claude mcp add zentrazo{env_options} -- {quoted}\n\n"
         + tr("Antigravity CLI (Google; in a terminal):") + "\n"
-        + f"    agy mcp add ingetrazo{env_options} -- {quoted}\n\n"
+        + f"    agy mcp add zentrazo{env_options} -- {quoted}\n\n"
         + tr("Claude Desktop: add this to {path} and restart Claude Desktop:",
              path=desktop_config_path(platform)) + "\n"
         + json.dumps(config, indent=2) + "\n\n"
         + tr("Other clients take the same block in their own file:") + "\n"
         + others + "\n\n"
-        + tr("Keep IngeTrazo open with the bridge on. Call list_documents to discover "
+        + tr("Keep Zentrazo open with the bridge on. Call list_documents to discover "
              "enabled windows, then choose the document_id for every document tool.")
     )
 

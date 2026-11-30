@@ -3,10 +3,10 @@
 //
 // The picture of an .igz in Finder, the open and save dialogs and Quick
 // Look on macOS: a thumbnail extension (QLThumbnailProvider) inside
-// IngeTrazo.app, the counterpart of the Windows handler (installer/thumbnail).
+// Zentrazo.app, the counterpart of the Windows handler (installer/thumbnail).
 //
-// It shows the thumbnail.png IngeTrazo stores in the document when it saves
-// it (IgzThumbnail.swift reads it, never the model), decoded by ImageIO and
+// It shows the thumbnail.png Zentrazo stores in the document when it saves
+// it (ZtzThumbnail.swift reads it, never the model), decoded by ImageIO and
 // fitted inside the size asked for, never enlarged. A document without a
 // picture gets an error back, and Finder shows the document icon instead.
 // Built and embedded by build.sh; the system runs it sandboxed, in a
@@ -51,7 +51,7 @@ final class ThumbnailProvider: QLThumbnailProvider {
 
     /// The document's picture decoded as a PNG, or nil.
     static func picture(at url: URL) -> CGImage? {
-        guard let png = IgzThumbnail.png(at: url) else { return nil }
+        guard let png = ZtzThumbnail.png(at: url) else { return nil }
         let options = [kCGImageSourceTypeIdentifierHint: "public.png"] as CFDictionary
         guard let source = CGImageSourceCreateWithData(png as CFData, options),
               CGImageSourceGetType(source) as String? == "public.png",

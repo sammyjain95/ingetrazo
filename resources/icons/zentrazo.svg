@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Zentrazo application icon. Original mark drawn for the Zentrazo fork;
+       not derived from IngeTrazo's logo artwork.
+       SPDX-License-Identifier: GPL-3.0-or-later
+       A single drawn stroke forming a solid/cube outline (zen + trazo):
+       one continuous path traces the outer hexagon and the three inner
+       edges that meet at the centre, with two short re-traced joins.
+       Calm deep teal #166A62 on a transparent ground. -->
+  <title>Zentrazo</title>
+  <desc>A single-stroke isometric cube outline in deep teal.</desc>
+  <path d="M128 128 L206 89 L128 44 L50 89 L128 128 L128 212 L50 167 L50 89 L128 128 L206 89 L206 167 L128 212"
+        fill="none" stroke="#166A62" stroke-width="13"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
