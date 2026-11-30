@@ -116,7 +116,7 @@ def default_path() -> Path:
     else:
         base = Path(os.environ.get("XDG_DATA_HOME")
                     or (Path.home() / ".local" / "share"))
-    return base / "ingetrazo" / "component_categories.sqlite"
+    return base / "zentrazo" / "component_categories.sqlite"
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,7 @@
 # Copyright (C) 2026 d1rty-pixel, moominot and IngeTrazo contributors.
 # From d1rty-pixel's «Dynamic Components for IngeTrazo» (GPL-3.0,
 # https://github.com/d1rty-pixel/ingetrazo-dynamic-components), unchanged.
-"""Translatable messages for the pure modules (no Qt, no IngeTrazo).
+"""Translatable messages for the pure modules (no Qt, no Zentrazo).
 
 A :class:`Msg` *is* the English text (``str()``, ``==`` and ``in`` see that), and
 it also remembers the template and the values it was made from, so the UI can

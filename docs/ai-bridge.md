@@ -2,7 +2,7 @@
 
 *English · [Español](ai-bridge.es.md)*
 
-IngeTrazo can be driven by an AI agent (Claude Code, Claude
+Zentrazo can be driven by an AI agent (Claude Code, Claude
 Desktop) through the [Model Context Protocol](https://modelcontextprotocol.io):
 the agent draws, queries and **sees** the model live — and every action it
 takes is one transactional undo step (if its code fails, the whole document
@@ -10,7 +10,7 @@ is rolled back; the watertightness guard validates its recipes).
 
 ## Usage
 
-1. In IngeTrazo: the sidebar's **AI** tab ▸ **AI bridge (MCP)** section ▸
+1. In Zentrazo: the sidebar's **AI** tab ▸ **AI bridge (MCP)** section ▸
    **Start bridge** (or **Extensions ▸ AI bridge (MCP)**, which
    opens that section and starts it) — this launches a local server (only
    127.0.0.1) on a free port assigned automatically. Start it in **each
@@ -22,13 +22,13 @@ is rolled back; the watertightness guard validates its recipes).
 
    | Installation | MCP server command |
    |---|---|
-   | Windows (installer or zip) | `C:\Program Files\IngeTrazo\ingetrazo-mcp.exe` |
-   | Linux AppImage / tarball / Flatpak / snap | `<IngeTrazo executable> --mcp` |
-   | From the repository | `python3 /path/to/app/scripts/ingetrazo_mcp.py` |
+   | Windows (installer or zip) | `C:\Program Files\Zentrazo\zentrazo-mcp.exe` |
+   | Linux AppImage / tarball / Flatpak / snap | `<Zentrazo executable> --mcp` |
+   | From the repository | `python3 /path/to/app/scripts/zentrazo_mcp.py` |
 
    **Claude Code** (in a terminal):
 
-       claude mcp add ingetrazo -- "C:\Program Files\IngeTrazo\ingetrazo-mcp.exe"
+       claude mcp add zentrazo -- "C:\Program Files\Zentrazo\zentrazo-mcp.exe"
 
    **Claude Desktop**: paste this into its configuration file
    (`%APPDATA%\Claude\claude_desktop_config.json` on Windows,
@@ -37,20 +37,20 @@ is rolled back; the watertightness guard validates its recipes).
 
        {
          "mcpServers": {
-           "ingetrazo": {
-             "command": "C:\\Program Files\\IngeTrazo\\ingetrazo-mcp.exe",
+           "zentrazo": {
+             "command": "C:\\Program Files\\Zentrazo\\zentrazo-mcp.exe",
              "args": []
            }
          }
        }
 
-   If Claude does not respond: check that IngeTrazo is still open with the
+   If Claude does not respond: check that Zentrazo is still open with the
    bridge running (the AI bridge (MCP) section says "Listening on…"),
    that the command path exists, and, in Claude Desktop, that the server
    shows up under Settings ▸ Developer ▸ MCP without an error.
 3. Register the MCP server **once**. Ask the agent to start with
    `list_documents`, identify the file and use its `document_id` in every
-   call: *"in building.igz, draw a 6×4 m little house with a gable roof,
+   call: *"in building.ztz, draw a 6×4 m little house with a gable roof,
    group it and paint it brick; show me how it turned out"*.
 
 ### Several windows and documents
@@ -109,7 +109,7 @@ refused.
 
 ### The agent inside a container (Docker, WSL2)
 
-The bridge listens **only on `127.0.0.1`** of the machine where IngeTrazo
+The bridge listens **only on `127.0.0.1`** of the machine where Zentrazo
 runs, and it stays that way: it has no password and `run_python` executes
 code inside the application, so opening it to the network would leave the
 model (and the computer) at the mercy of anyone on it.
@@ -122,7 +122,7 @@ request — the first line of any HTTP request is `POST / HTTP/1.1` — and the
 body is never read. Even so, **stop the bridge when you are not using it**.
 
 - **Same network and a shared folder**: with `--network host` (for
-  example, IngeTrazo in WSL2 with WSLg), also mount the records folder in
+  example, Zentrazo in WSL2 with WSLg), also mount the records folder in
   the container. Point `INGETRAZO_AI_REGISTRY` at that mount in the MCP
   server; it must see the same records as the application. Sharing
   `127.0.0.1` alone is not enough to discover the windows.
@@ -132,7 +132,7 @@ body is never read. Even so, **stop the bridge when you are not using it**.
   the MCP server:
 
       INGETRAZO_AI_HOST=host.docker.internal INGETRAZO_AI_PORT=4763 \
-          python3 /path/to/app/scripts/ingetrazo_mcp.py
+          python3 /path/to/app/scripts/zentrazo_mcp.py
 
   With `INGETRAZO_AI_PORT` set to a non-zero port in the MCP server,
   `list_documents` asks **only that endpoint**, learns its identity and
@@ -185,14 +185,14 @@ Common rules:
 | `export_view` | Renders a saved scene to PNG and the agent looks at it; with `path` it is kept there. The user's view (camera, layers, style, hidden objects) is put back and a saved document stays saved. | `{"view": "3D view", "path": "/home/ana/site/view.png"}` |
 | `render_sheet` | A PNG of a sheet, painted by the composer as its image export does. The sheet is given by name, by title-block number (`L-02`) or by place (1 = the first); `width` in pixels or `dpi`. | `{"sheet": "L-02", "width": 1600}` |
 | `export_pdf` | The sheets (all, or those in `sheets`: name, title-block number or place) into one PDF. | `{"path": "/home/ana/site/plaza.pdf"}` or `{"path": "/home/ana/site/L-02.pdf", "sheets": ["L-02"]}` |
-| `open_document` | Opens a document (`.igz`, `.dae`, `.skp`, `.dxf`, `.dwg`) in place of the one in front. If that one has unsaved changes it returns an error instead of a «save changes?» dialog, unless `discard_changes` is given. | `{"path": "/home/ana/site/plaza.igz"}` |
-| `save_document` | Saves the document; with `path` (an `.igz`), saves it as that file; `format`: `auto` or `json`. **Only if the user allows it** (see below). | `{}` or `{"path": "/home/ana/site/plaza-v2.igz", "format": "json"}` |
-| `import_file` | Imports into the document (one undo step): `.igz` (as a component), `.dae`, `.glb`/`.gltf`, `.skp`, `.obj`, `.stl`, `.dxf`, `.dwg`. `unit` (`m`, `cm`, `mm`, `in`, `ft`) for OBJ, STL and DXF; `make_faces` for DXF/DWG. | `{"path": "/home/ana/furniture/bench.obj", "unit": "cm"}` |
+| `open_document` | Opens a document (`.ztz`, `.dae`, `.skp`, `.dxf`, `.dwg`) in place of the one in front. If that one has unsaved changes it returns an error instead of a «save changes?» dialog, unless `discard_changes` is given. | `{"path": "/home/ana/site/plaza.ztz"}` |
+| `save_document` | Saves the document; with `path` (a `.ztz`), saves it as that file; `format`: `auto` or `json`. **Only if the user allows it** (see below). | `{}` or `{"path": "/home/ana/site/plaza-v2.ztz", "format": "json"}` |
+| `import_file` | Imports into the document (one undo step): `.ztz` (as a component), `.dae`, `.glb`/`.gltf`, `.skp`, `.obj`, `.stl`, `.dxf`, `.dwg`. `unit` (`m`, `cm`, `mm`, `in`, `ft`) for OBJ, STL and DXF; `make_faces` for DXF/DWG. | `{"path": "/home/ana/furniture/bench.obj", "unit": "cm"}` |
 | `export_file` | Exports the model by the file's extension: `.ifc` (the objects tagged in BIM), `.glb`, `.usdz`, `.usda`, `.dae`, `.stl` (`unit`, mm by default), `.obj` and `.dxf` (the view's lines). `selection_only` for GLB and USD. Sheets go through `export_pdf`, pictures through `screenshot`, `export_view` and `render_sheet`. | `{"path": "/home/ana/site/plaza.ifc"}` |
 | `list_materials` | The document's materials: name, colour, texture, opacity. | `{}` |
 | `apply_material` | Paints the named objects (`names`/`ids`) as a whole with one of the document's materials, or else the selection. One undo step. | `{"material": "Brick", "names": ["North wall"]}` |
 | `undo` / `redo` | The usual history. | `{}` |
-| `shutdown` | Ends a window-less IngeTrazo started with `--allow-shutdown`. Refused with unsaved changes unless `discard_changes` is given. | `{}` |
+| `shutdown` | Ends a window-less Zentrazo started with `--allow-shutdown`. Refused with unsaved changes unless `discard_changes` is given. | `{}` |
 
 Except `list_documents`, every tool requires `document_id`. With no bridge
 running the list is empty, and the other tools say how to start the bridge
@@ -212,35 +212,35 @@ barrier.)
 
 ## Without a window: automation and version control
 
-IngeTrazo can run **without a window** so that an agent works on a document
-from start to finish — for example on a CI runner that opens an `.igz` from
+Zentrazo can run **without a window** so that an agent works on a document
+from start to finish — for example on a CI runner that opens a `.ztz` from
 a Git repository, lets Claude make changes, saves and opens a pull request
 for review.
 
-    ingetrazo --headless --ai-bridge --open House.igz \
+    zentrazo --headless --ai-bridge --open House.ztz \
               --allow-save --save-format json --allow-shutdown \
               --port 0 --ready-file port.txt
 
-The short form `ingetrazo --server [House.igz] [--port N] [options…]` is
-the same as `--headless --ai-bridge --open House.igz`: the same mode, with
+The short form `zentrazo --server [House.ztz] [--port N] [options…]` is
+the same as `--headless --ai-bridge --open House.ztz`: the same mode, with
 the same options and exit codes.
 
 | Option | What it does |
 |---|---|
 | `--headless` | No window on screen (the view is still drawn in a hidden window). No dialog waits for an answer: all are cancelled. |
 | `--ai-bridge` | Starts the bridge (127.0.0.1 only). |
-| `--open FILE` | Opens the document. **If it cannot be opened, IngeTrazo ends at once** with code 3, before the bridge starts. |
+| `--open FILE` | Opens the document. **If it cannot be opened, Zentrazo ends at once** with code 3, before the bridge starts. |
 | `--port N` | The bridge's port (default `INGETRAZO_AI_PORT`, else a free one, published for the MCP server's discovery; `0` = a free one). |
 | `--ready-file PATH` | Writes the port there once the document is open and the bridge listens (`INGETRAZO_BRIDGE_PORT=<n>` is printed too, and a line on standard error says whether OpenGL is available). |
 | `--allow-save` | The agent may use `save_document`. |
 | `--save-format auto\|json` | How it saves: `auto` (as always) or `json` (see below). |
 | `--allow-shutdown` | The agent may use `shutdown`. Command line only. |
-| `--no_mcp_python` | `run_python` is refused: the agent works with the named tools only. Also accepted by `ingetrazo_mcp.py` itself, which then does not list `run_python` either (`--no-mcp-python` works too). |
+| `--no_mcp_python` | `run_python` is refused: the agent works with the named tools only. Also accepted by `zentrazo_mcp.py` itself, which then does not list `run_python` either (`--no-mcp-python` works too). |
 | `--exit-on-stdin-eof` | Ends (code 5) when its standard input closes: for a parent process that might die. |
 
-Without a window no `.igz.bak` copies and no recovery copies are made on
+Without a window no `.ztz.bak` copies and no recovery copies are made on
 saving: the history is Git. It does not use the single instance, so an open
-IngeTrazo is not disturbed.
+Zentrazo is not disturbed.
 
 **Exit codes**
 
@@ -265,42 +265,42 @@ depends on the machine's drivers. For a sure GL:
 
 - **Xvfb**, a virtual display:
 
-      xvfb-run -a -s "-screen 0 1920x1080x24" ingetrazo --server plaza.igz
+      xvfb-run -a -s "-screen 0 1920x1080x24" zentrazo --server plaza.ztz
 
   or by hand: `Xvfb :99 -screen 0 1920x1080x24 &` and then
-  `DISPLAY=:99 QT_QPA_PLATFORM=xcb ingetrazo --server plaza.igz`.
-- **On a desktop**: `QT_QPA_PLATFORM=xcb ingetrazo --server …` uses the
-  real display without showing the window. You can also open IngeTrazo
+  `DISPLAY=:99 QT_QPA_PLATFORM=xcb zentrazo --server plaza.ztz`.
+- **On a desktop**: `QT_QPA_PLATFORM=xcb zentrazo --server …` uses the
+  real display without showing the window. You can also open Zentrazo
   normally, minimise it and start the bridge from the AI tab.
 - On Windows and macOS the window-less mode uses the system's display
   without showing the window.
 
-**Slow calls.** A call may hold IngeTrazo for 180 seconds; then the agent
+**Slow calls.** A call may hold Zentrazo for 180 seconds; then the agent
 gets `timed out on the UI thread`. Exporting the sheets of a large model
 rendered in software (a container with Mesa llvmpipe) can take longer:
-set `INGETRAZO_AI_TIMEOUT` (seconds) for IngeTrazo and for the MCP server,
+set `INGETRAZO_AI_TIMEOUT` (seconds) for Zentrazo and for the MCP server,
 which waits 30 seconds more than the bridge.
 
 ### One command for the MCP client
 
-The MCP server can start its own window-less IngeTrazo: there is no need to
-have IngeTrazo open first.
+The MCP server can start its own window-less Zentrazo: there is no need to
+have Zentrazo open first.
 
-    claude mcp add ingetrazo-headless -- ingetrazo --mcp --headless \
-        --open /path/House.igz --allow-save --save-format json --allow-shutdown
+    claude mcp add zentrazo-headless -- zentrazo --mcp --headless \
+        --open /path/House.ztz --allow-save --save-format json --allow-shutdown
 
-(On Windows: `ingetrazo-mcp.exe --headless --open …`; from the repository:
-`python3 scripts/ingetrazo_mcp.py --headless --open …`.) The server finds a
-free port, waits until the document is open and ends its IngeTrazo when the
+(On Windows: `zentrazo-mcp.exe --headless --open …`; from the repository:
+`python3 scripts/zentrazo_mcp.py --headless --open …`.) The server finds a
+free port, waits until the document is open and ends its Zentrazo when the
 client goes. If the document does not open, the server ends with the same
 code (3) without serving. After a `shutdown`, it ends with 0.
 
 ### Runner example
 
-When the script needs the exit code, start IngeTrazo separately and point
+When the script needs the exit code, start Zentrazo separately and point
 the normal MCP server at its port:
 
-    ingetrazo --headless --ai-bridge --open House.igz --allow-save \
+    zentrazo --headless --ai-bridge --open House.ztz --allow-save \
         --save-format json --allow-shutdown --port 0 \
         --ready-file /tmp/port &
     PID=$!
@@ -310,20 +310,20 @@ the normal MCP server at its port:
     done
     INGETRAZO_AI_PORT=$(cat /tmp/port) claude -p \
         "Add a 1×1 m window in the south wall, save and call shutdown" \
-        --mcp-config ingetrazo-mcp.json --allowedTools "mcp__ingetrazo__*"
+        --mcp-config zentrazo-mcp.json --allowedTools "mcp__zentrazo__*"
     wait $PID || exit 1                     # 0 only if the agent ended well
-    git checkout -b ai/south-window && git add House.igz House.assets
+    git checkout -b ai/south-window && git add House.ztz House.assets
     git commit -m "South window (Claude)" && gh pr create --fill
 
 ### Plain JSON format
 
 With **Preferences ▸ General ▸ Save format ▸ Plain JSON** (or
-`--save-format json`) the `.igz` is always indented JSON text, whatever its
+`--save-format json`) the `.ztz` is always indented JSON text, whatever its
 size, so `git diff` shows what changed. Images (textures, the photo survey)
 do not fit in text: they go to a folder beside the document,
 `House.assets/`, which has to be versioned with it. An image no longer used
 is deleted from that folder on saving; anything else in it is left alone.
-It is a format-1 `.igz` with the mark `"layout": "plain-json"`: a document
+It is a format-1 `.ztz` with the mark `"layout": "plain-json"`: a document
 opened with that mark **keeps being saved as plain JSON** even when the
 chosen format is Automatic, so that it does not turn into a ZIP in the
 repository; asking for another format by name
@@ -337,7 +337,7 @@ more space and opens more slowly than in the automatic format.
 
 For users who do not use Claude Code: the sidebar's **AI** tab
 (Ctrl+Shift+A brings it to the front, even when hidden) is a chat
-INSIDE IngeTrazo. Paste your API key — the
+INSIDE Zentrazo. Paste your API key — the
 provider is detected from the prefix alone, following the IngePresupuestos convention:
 
 | Prefix | Provider | Default model |

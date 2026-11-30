@@ -22,13 +22,13 @@ revierte entero; el guard de hermeticidad valida sus recetas).
 
    | Instalación | Comando del servidor MCP |
    |---|---|
-   | Windows (instalador o zip) | `C:\Program Files\IngeTrazo\ingetrazo-mcp.exe` |
+   | Windows (instalador o zip) | `C:\Program Files\IngeTrazo\zentrazo-mcp.exe` |
    | Linux AppImage / tarball / Flatpak / snap | `<ejecutable de IngeTrazo> --mcp` |
-   | Desde el repositorio | `python3 /ruta/a/app/scripts/ingetrazo_mcp.py` |
+   | Desde el repositorio | `python3 /ruta/a/app/scripts/zentrazo_mcp.py` |
 
    **Claude Code** (en una terminal):
 
-       claude mcp add ingetrazo -- "C:\Program Files\IngeTrazo\ingetrazo-mcp.exe"
+       claude mcp add ingetrazo -- "C:\Program Files\IngeTrazo\zentrazo-mcp.exe"
 
    **Claude Desktop**: pega esto en su archivo de configuración
    (`%APPDATA%\Claude\claude_desktop_config.json` en Windows,
@@ -38,7 +38,7 @@ revierte entero; el guard de hermeticidad valida sus recetas).
        {
          "mcpServers": {
            "ingetrazo": {
-             "command": "C:\\Program Files\\IngeTrazo\\ingetrazo-mcp.exe",
+             "command": "C:\\Program Files\\IngeTrazo\\zentrazo-mcp.exe",
              "args": []
            }
          }
@@ -132,7 +132,7 @@ cuerpo nunca llega a leerse. Aun así, **detén el puente cuando no lo uses**.
   el servidor MCP:
 
       INGETRAZO_AI_HOST=host.docker.internal INGETRAZO_AI_PORT=4763 \
-          python3 /ruta/a/app/scripts/ingetrazo_mcp.py
+          python3 /ruta/a/app/scripts/zentrazo_mcp.py
 
   Con `INGETRAZO_AI_PORT` configurado con un puerto distinto de cero en el
   servidor MCP, `list_documents` consulta **solo ese endpoint**, aprende su
@@ -236,7 +236,7 @@ las mismas opciones y códigos de salida.
 | `--allow-save` | El agente puede usar `save_document`. |
 | `--save-format auto\|json` | Cómo se guarda: `auto` (como siempre) o `json` (ver abajo). |
 | `--allow-shutdown` | El agente puede usar `shutdown`. Solo por línea de comandos. |
-| `--no_mcp_python` | Se niega `run_python`: el agente trabaja solo con las herramientas con nombre. También lo acepta `ingetrazo_mcp.py`, que entonces tampoco lista `run_python` (vale también `--no-mcp-python`). |
+| `--no_mcp_python` | Se niega `run_python`: el agente trabaja solo con las herramientas con nombre. También lo acepta `zentrazo_mcp.py`, que entonces tampoco lista `run_python` (vale también `--no-mcp-python`). |
 | `--exit-on-stdin-eof` | Termina (código 5) cuando se cierra su entrada estándar: para un proceso padre que podría morir. |
 
 Sin ventana no se hacen copias `.igz.bak` ni copias de recuperación al
@@ -291,8 +291,8 @@ falta tener IngeTrazo abierto antes.
     claude mcp add ingetrazo-headless -- ingetrazo --mcp --headless \
         --open /ruta/Casa.igz --allow-save --save-format json --allow-shutdown
 
-(En Windows: `ingetrazo-mcp.exe --headless --open …`; desde el repositorio:
-`python3 scripts/ingetrazo_mcp.py --headless --open …`.) El servidor busca
+(En Windows: `zentrazo-mcp.exe --headless --open …`; desde el repositorio:
+`python3 scripts/zentrazo_mcp.py --headless --open …`.) El servidor busca
 un puerto libre, espera a que el documento esté abierto y cierra su
 IngeTrazo cuando el cliente se va. Si el documento no abre, el servidor
 termina con el mismo código (3) sin llegar a servir. Tras un `shutdown`,
@@ -313,7 +313,7 @@ aparte y apuntar el servidor MCP normal a su puerto:
     done
     INGETRAZO_AI_PORT=$(cat /tmp/puerto) claude -p \
         "Añade una ventana de 1×1 m en el muro sur, guarda y llama a shutdown" \
-        --mcp-config ingetrazo-mcp.json --allowedTools "mcp__ingetrazo__*"
+        --mcp-config zentrazo-mcp.json --allowedTools "mcp__zentrazo__*"
     wait $PID || exit 1                     # 0 solo si el agente terminó bien
     git checkout -b ia/ventana-sur && git add Casa.igz Casa.assets
     git commit -m "Ventana sur (Claude)" && gh pr create --fill

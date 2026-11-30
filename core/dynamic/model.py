@@ -116,7 +116,7 @@ def part_aliases(name: str, placement_name: str | None) -> tuple:
 
 
 def build(node, attrs_of, name_of, children_of, parent=None) -> Part:
-    """A Part tree from any tree (.skp dump, IngeTrazo groups):
+    """A Part tree from any tree (.skp dump, Zentrazo groups):
     ``attrs_of(node)`` gives the merged dictionary, ``name_of(node)`` the
     placement's own name, ``children_of(node)`` its sub-placements."""
     attrs = attrs_of(node)

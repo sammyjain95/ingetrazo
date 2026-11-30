@@ -69,7 +69,7 @@ class Extension:
     #: 16 hex of the screenshot's SHA-256: a new one means a new picture
     #: under the same name, so the cached copy is fetched again.
     screenshot_sha: str | None = None
-    #: An extension that ships inside IngeTrazo (``examples/extensions``):
+    #: An extension that ships inside Zentrazo (``examples/extensions``):
     #: the local file or folder it installs from — nothing is downloaded.
     bundled: str | None = None
     #: Local package selected from a user-added source.
@@ -585,7 +585,7 @@ def refresh_catalog(
 
     extensions = list(snapshot.extensions)
     known = {extension.id for extension in extensions}
-    errors = ([f"IngeTrazo catalog: {official_error}"]
+    errors = ([f"Zentrazo catalog: {official_error}"]
               if official_error else [])
     if sources:
         with ThreadPoolExecutor(max_workers=min(4, len(sources))) as executor:
@@ -736,7 +736,7 @@ def uninstall_extension(ident: str) -> None:
     target, managed = _managed_target(ident)
     if not target.exists() or not managed or not target.is_dir():
         raise ExtensionManagerError(
-            f"{ident!r} is not an installed extension managed by IngeTrazo.")
+            f"{ident!r} is not an installed extension managed by Zentrazo.")
     shutil.rmtree(target)
 
 
@@ -883,7 +883,7 @@ def _example_screenshot(path: Path) -> str | None:
 
 def _bundle_digest(path: Path) -> str:
     """SHA-256 of a bundled extension: the file, or every file of the
-    package in a fixed order — it changes when an update of IngeTrazo
+    package in a fixed order — it changes when an update of Zentrazo
     brings a new version, so the manager offers to update the copy."""
     h = hashlib.sha256()
     if path.is_file():
@@ -899,7 +899,7 @@ def _bundle_digest(path: Path) -> str:
 
 
 def bundled_extensions() -> list[Extension]:
-    """The extensions shipped with IngeTrazo, as manager entries: installed
+    """The extensions shipped with Zentrazo, as manager entries: installed
     from the local copy, managed like a catalog one from then on (update,
     disable, uninstall). A catalog entry with the same id wins over it."""
     from core.i18n import current_language, tr
@@ -913,7 +913,7 @@ def bundled_extensions() -> list[Extension]:
         except OSError:
             continue
         out.append(Extension(
-            id=ident, version=__version__, author="IngeTrazo", license="",
+            id=ident, version=__version__, author="Zentrazo", license="",
             repository="", download="", sha256=digest,
             minimum_version=__version__, name={"en": title},
             summary={"en": tagline, lang: tr(tagline)}, tags=(),
@@ -1016,7 +1016,7 @@ def install_extension(extension: Extension,
     bytes; they are still checked against the catalog checksum."""
     if not compatible_with_current(extension):
         raise ExtensionManagerError(
-            f"{extension.id!r} requires IngeTrazo "
+            f"{extension.id!r} requires Zentrazo "
             f"{extension.minimum_version} or later.")
     target, managed = _managed_target(extension.id)
     if not managed:

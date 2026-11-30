@@ -17,11 +17,11 @@ a **1:N scale**, and it is filled by rendering the model with an orthographic ca
 through the viewer's real pipeline (`render_image`, which already exists). The other
 items (text, title block, image) are pure 2D. Everything is exported to PDF with exact
 physical metrics (`QPdfWriter`) or to the printer. Compositions live
-INSIDE the `.igz`, the way QGIS stores its layouts in the project.
+INSIDE the `.ztz`, the way QGIS stores its layouts in the project.
 
-## The QGIS → IngeTrazo mapping
+## The QGIS → Zentrazo mapping
 
-| QGIS | IngeTrazo | where it comes from |
+| QGIS | Zentrazo | where it comes from |
 |---|---|---|
 | Layout | `Composicion` (core/composition.py) | new |
 | `QgsLayoutItemMap` | `MarcoVista` — scene + projection + 1:N scale | new |
@@ -79,9 +79,9 @@ Multiple `MarcoVista` per page (plan + elevations + iso on one sheet),
 **text**, **image** and **title block** items (label: project/author/date/
 scale/sheet — for the trade it is THE item), resize handles, guides with
 snapping, composition manager (N per document), **persistence in
-the .igz** and undo via Command (house invariant: every mutation goes through a
+the .ztz** and undo via Command (house invariant: every mutation goes through a
 Command).
-- **DoD:** closing and reopening the .igz keeps the complete sheet; an
+- **DoD:** closing and reopening the .ztz keeps the complete sheet; an
   A1 sheet with 4 views + title block can be put together without touching code.
 
 ### C3 — The drawing style

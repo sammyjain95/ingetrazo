@@ -14,8 +14,8 @@ ENV/
 build/
 dist/
 *.egg-info/
-# PyInstaller (ingetrazo.spec is versioned deliberately)
-!ingetrazo.spec
+# PyInstaller (zentrazo.spec is versioned deliberately)
+!zentrazo.spec
 
 # IDE / editor
 .vscode/
@@ -38,6 +38,7 @@ update_state.json
 
 # User scratch file (WIP, not part of the repo)
 untitled.igz
+untitled.ztz
 
 # Reference screenshots / sample documents shared during sessions
 capturas/
@@ -79,3 +80,6 @@ CLAUDE.md
 # Synthetic benchmark documents (scripts/bench_models.py regenerates them;
 # city-XL alone is ~580 MB)
 benchmarks/models/
+
+# Rebrand work venv (local only, never committed)
+.venv-rebrand/

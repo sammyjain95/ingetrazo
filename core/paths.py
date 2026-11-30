@@ -36,21 +36,21 @@ def user_log_dir() -> Path:
     Files, read-only for users, and a relative ``open("…log", "a")`` at
     startup raised PermissionError — whose fallback touched ``sys.stderr``,
     None in a windowed build, so v0.3.8/v0.3.9 died before showing a window
-    ("sys.stderr is None"). Windows: ``%LOCALAPPDATA%\\IngeTrazo``; macOS:
-    ``~/Library/Logs/IngeTrazo``; elsewhere ``$XDG_STATE_HOME/ingetrazo`` or
-    ``~/.local/state/ingetrazo``; the temp dir as the last resort."""
+    ("sys.stderr is None"). Windows: ``%LOCALAPPDATA%\\Zentrazo``; macOS:
+    ``~/Library/Logs/Zentrazo``; elsewhere ``$XDG_STATE_HOME/zentrazo`` or
+    ``~/.local/state/zentrazo``; the temp dir as the last resort."""
     import os
     import tempfile
     home = Path.home()
     if sys.platform.startswith("win"):
         base = os.environ.get("LOCALAPPDATA") or str(home / "AppData" / "Local")
-        candidates = [Path(base) / "IngeTrazo"]
+        candidates = [Path(base) / "Zentrazo"]
     elif sys.platform == "darwin":
-        candidates = [home / "Library" / "Logs" / "IngeTrazo"]
+        candidates = [home / "Library" / "Logs" / "Zentrazo"]
     else:
         state = os.environ.get("XDG_STATE_HOME") or str(home / ".local" / "state")
-        candidates = [Path(state) / "ingetrazo"]
-    candidates.append(Path(tempfile.gettempdir()) / "ingetrazo")
+        candidates = [Path(state) / "zentrazo"]
+    candidates.append(Path(tempfile.gettempdir()) / "zentrazo")
     for d in candidates:
         try:
             d.mkdir(parents=True, exist_ok=True)
@@ -63,7 +63,7 @@ def user_log_dir() -> Path:
     return Path(tempfile.gettempdir())
 
 
-def open_crash_log(name: str = "ingetrazo-crash.log"):
+def open_crash_log(name: str = "zentrazo-crash.log"):
     """An append handle for the faulthandler black box, or None when no
     location is writable at all — callers must then leave faulthandler on
     its default only if ``sys.stderr`` exists."""

@@ -1,19 +1,16 @@
-# IngeTrazo
+# Zentrazo
 
 [Bahasa Indonesia](README.id.md) · [Español](#en-español)
 
-*Pronounced **EEN-heh-TRAH-soh** — from Spanish* inge(niería) *"engineering"
-+* trazo *"a drawn stroke": the engineer's stroke.*
+*From* zen *+ Spanish* trazo *"a drawn stroke": the calm stroke.*
 
 **A free 3D modeler for architecture, engineering and 3D design — draw as if by hand, built natively for Linux.**
 
 ![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
-![CI](https://github.com/ingelibre/ingetrazo/actions/workflows/ci.yml/badge.svg)
-![Status: usable](https://img.shields.io/badge/status-usable%20·%200.3.x-brightgreen)
+![Status: usable](https://img.shields.io/badge/status-usable%20·%200.6.x-brightgreen)
 ![Platform: Linux · Windows · macOS](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-informational)
-![Made in Peru](https://img.shields.io/badge/made%20in-Peru%20%F0%9F%87%B5%F0%9F%87%AA-red)
 
-IngeTrazo brings *push/pull* modeling to Linux — where there is
+Zentrazo brings *push/pull* modeling to Linux — where there is
 almost no native CAD for civil engineers and architects, and for anyone who
 designs in 3D (furniture, objects, scenes, models). It is freeform at the
 core (draw anything, like sketching by hand) with an **optional BIM tagging
@@ -21,45 +18,51 @@ layer** planned on top: mark geometry as `IfcWall` / `IfcSlab` / `IfcColumn`,
 export to IFC, and close the loop **model → tag → quantity takeoff → budget**
 with its sister project [IngePresupuestos](https://ingepresupuestos.com).
 
-![IngeTrazo viewport](docs/images/viewport.png)
+![Zentrazo viewport](docs/images/viewport.png)
 
 > *The name is the thesis: **trazar** — to trace, as you would by hand.*
+
+## Forked from IngeTrazo
+
+Zentrazo is a fork of [IngeTrazo](https://github.com/ingelibre/ingetrazo),
+a free 3D modeler created by **Marco Sumari Tellez**, civil engineer from
+Arequipa, Peru, and its contributors. The fork keeps the same code, the same
+GPL-3.0-or-later license and the same mission; only the name, the native
+document format (`.ztz`, replacing `.igz`) and the packaging identities
+have changed. Documents saved by IngeTrazo (`.igz`) still open in Zentrazo.
+Upstream development continues at
+[github.com/ingelibre/ingetrazo](https://github.com/ingelibre/ingetrazo);
+please report Zentrazo-specific issues to this fork's own tracker, and
+upstream issues upstream.
 
 ## Status
 
 **Usable — real work gets done in it today.** Draw, extrude, edit, paint,
 dimension and annotate; open `.skp` files from 2013 to 2026; tag BIM classes and export IFC quantities; georeference and
-import survey data. IngeTrazo is developed by dogfooding on real engineering
+import survey data. Zentrazo is developed by dogfooding on real engineering
 projects, backed by ~2,000 automated tests, and its geometry engine refuses
 to commit a broken solid (the hermeticity guard) — your quantities stay
 honest. It is still a 0.x: the file format and plugin API may evolve between
-minor versions, and rough edges exist — please
-[report them](https://github.com/ingelibre/ingetrazo/issues).
+minor versions — the fork itself renamed the native format from `.igz` to
+`.ztz`, while keeping `.igz` files readable — and rough edges exist — please
+report them to this fork's issue tracker.
 
 ## Install
 
-Grab the [latest release](https://github.com/ingelibre/ingetrazo/releases/latest):
+Packaged releases are published under the Zentrazo name with each release:
 
 - **Windows**: the `-setup-` installer (or the portable `.zip`).
-- **Linux (x86_64)**: the **Flatpak, from our repository** — this is the one
-  that keeps itself current, because `flatpak update` has somewhere to look.
-  It lands in your applications menu with `.igz`/`.skp` associated.
+- **Linux (x86_64)**: the **Flatpak** (`com.zentrazo.Zentrazo`), which
+  keeps itself current with `flatpak update`. The release also carries a
+  single-file `Zentrazo.flatpak` you can double-click, but a bundle has no
+  update channel — it stays on the version you installed. Or take the
+  **AppImage** (make it executable and run it), or the **tarball** if your
+  distro lacks FUSE:
 
 ```bash
-flatpak remote-add --user --if-not-exists ingetrazo https://ingetrazo.com/ingetrazo.flatpakrepo
-flatpak install --user ingetrazo com.ingetrazo.IngeTrazo
-flatpak run com.ingetrazo.IngeTrazo
-```
-
-  The release also carries a single-file `IngeTrazo.flatpak` you can
-  double-click, but a bundle has no update channel — it stays on the version
-  you installed. Or take the **AppImage** (make it executable and run it),
-  or the **tarball** if your distro lacks FUSE:
-
-```bash
-chmod +x IngeTrazo-*-x86_64.AppImage && ./IngeTrazo-*-x86_64.AppImage
+chmod +x Zentrazo-*-x86_64.AppImage && ./Zentrazo-*-x86_64.AppImage
 # or
-tar -xzf IngeTrazo-*-linux-x86_64.tar.gz && IngeTrazo-*/ingetrazo
+tar -xzf Zentrazo-*-linux-x86_64.tar.gz && Zentrazo-*/zentrazo
 ```
 
 Python, Qt and the pure-Python `.skp` reader travel inside; nothing else to
@@ -67,20 +70,20 @@ install. `--check` prints what the install found and exits non-zero if
 anything is missing.
 
 - **macOS** (Apple Silicon, M1 and later): download
-  `IngeTrazo-<version>-macos-arm64.dmg` from the
-  [latest release](https://github.com/ingelibre/ingetrazo/releases/latest),
-  open it and drag IngeTrazo to Applications. The app is not signed yet, so
+  `Zentrazo-<version>-macos-arm64.dmg` from the latest release,
+  open it and drag Zentrazo to Applications. The app is not signed yet, so
   the first time right-click it ▸ Open. Known gap on macOS: DWG import
   (`dwg2dxf` is Linux-only for now); the native `.skp` reader works
-  everywhere. If something fails, please
-  [open an issue](https://github.com/ingelibre/ingetrazo/issues) and paste
+  everywhere. If something fails, please open an issue and paste
   anything the Terminal prints.
+
+Until the first Zentrazo release, build from source (below).
 
 Something to open right away: [`examples/`](examples/) holds four real
 documents from the Yanque plaza project — the fountain, the bench with its
 pergola and the solar lamp post with their A3 sheets and PDFs, and the
 welcome arch with all its rebar (also attached to every release as
-`IngeTrazo-ejemplos.zip`).
+`Zentrazo-ejemplos.zip`).
 
 ## What works today
 
@@ -147,8 +150,9 @@ welcome arch with all its rebar (also attached to every release as
   [OpenSKP](https://github.com/iamahsanmehmood/openskp) (see
   [Acknowledgements](#acknowledgements)). There is no `.skp` export: to take
   a model to another program, export COLLADA `.dae`, OBJ or glTF.
-- **Files** — native `.igz` save/open (self-contained: textures travel inside
-the document), **import STL (with principal-plane or advanced all-surface
+- **Files** — native `.ztz` save/open (self-contained: textures travel inside
+  the document; legacy `.igz` documents from IngeTrazo still open),
+  **import STL (with principal-plane or advanced all-surface
   coplanar merging), OBJ
   and COLLADA `.dae`**, **export STL, OBJ,
   COLLADA and glTF/GLB** (glTF with PBR materials and geolocation; STL
@@ -181,11 +185,11 @@ the document), **import STL (with principal-plane or advanced all-surface
   no code — scene info, layers, scenes, camera, selection, materials,
   sheet renders, open/save/import/export). Every AI action is one
   transactional undo step. The bridge also runs **without a window**
-  (`ingetrazo --headless --ai-bridge --open Casa.igz`, or for short
-  `ingetrazo --server Casa.igz`) for automation, and documents can be saved
+  (`zentrazo --headless --ai-bridge --open Casa.ztz`, or for short
+  `zentrazo --server Casa.ztz`) for automation, and documents can be saved
   as **plain JSON** for clean Git diffs — see
   [docs/ai-bridge.md](docs/ai-bridge.md). A broken
-  plugin can never prevent IngeTrazo from starting. Plugins are the
+  plugin can never prevent Zentrazo from starting. Plugins are the
   lowest-friction way to contribute — see [docs/plugins.md](docs/plugins.md).
 - **Undo/redo** — every edit is a single atomic step (console scripts
   included).
@@ -198,10 +202,10 @@ Contour lines from terrain · reference axes, room labels and numbered
 legends on sheets · DWG/DXF (with [IngeCAD](https://ingecad.org)) ·
 IFC import · extension manager UI · Flathub packaging.
 
-## Why IngeTrazo
+## Why Zentrazo
 
 There was no good native 3D modeller for the civil engineer who works on
-Linux: the usual tools have no Linux build, or are hard to learn. IngeTrazo is
+Linux: the usual tools have no Linux build, or are hard to learn. Zentrazo is
 that missing tool: Linux-first, in Spanish, free software, and designed around the real workflow
 of *tracing over a georeferenced site and tagging what you draw for takeoff*.
 
@@ -221,8 +225,8 @@ Deliberately minimal — heavy dependencies arrive only when a feature needs the
 ## Quick start (developers)
 
 ```bash
-git clone https://github.com/ingelibre/ingetrazo.git
-cd ingetrazo
+git clone https://github.com/<your-user>/zentrazo.git
+cd zentrazo
 python3 -m venv venv
 source venv/bin/activate          # Linux / macOS
 # .\venv\Scripts\activate         # Windows
@@ -276,7 +280,7 @@ Help ▸ About; those who have given the most are marked with a ★ there.
   have.
 - **★ [OpenSKP](https://github.com/iamahsanmehmood/openskp)** (MIT) by Ahsan
   Mehmood — the clean-room, pure-Python `.skp` reader that powers
-  IngeTrazo's native import.
+  Zentrazo's native import.
   IngeTrazo contributes back upstream: material and texture fidelity, per-face
   UV mapping, image entities, style colors, back-side materials, edge display
   flags, and a full reader for the classic pre-2021 MFC container format. If
@@ -301,18 +305,19 @@ Help ▸ About; those who have given the most are marked with a ★ there.
 ## License
 
 [GPL-3.0-or-later](LICENSE) — the same copyleft family as Blender, FreeCAD and
-PrusaSlicer. You are free to use, study, modify and redistribute IngeTrazo,
+PrusaSlicer. You are free to use, study, modify and redistribute Zentrazo,
 provided derivative works stay under the same license.
 
 ## Author
 
-**Marco Sumari Tellez** — Civil Engineer, Arequipa, Peru. See [AUTHORS](AUTHORS).
+**Marco Sumari Tellez** — Civil Engineer, Arequipa, Peru. Original author of
+IngeTrazo, from which Zentrazo is forked. See [AUTHORS](AUTHORS).
 
 ---
 
 ## En español
 
-**IngeTrazo** (se lee *in-je-TRA-so*: *inge*niería + *trazo*) es un
+**Zentrazo** (zen + *trazo*) es un
 modelador 3D libre para arquitectura,
 ingeniería y diseño 3D, **hecho nativo para Linux** — donde casi no
 hay CAD para nuestra carrera ni para quien diseña en 3D. Es freeform en el núcleo (trazás lo que quieras,
@@ -326,14 +331,15 @@ polígono), extruís con push/pull hermético grado-BIM, hacés muros con espeso
 (offset), movés, agrupás, pintás con colores y texturas, acotás, y exportás a
 STL/OBJ. **Abre archivos `.skp` de forma nativa** (con doble clic),
 de cualquier época (clásico 2013–2020 y actual 2021+), gracias a
-[OpenSKP](https://github.com/iamahsanmehmood/openskp). En
+[OpenSKP](https://github.com/iamahsanmehmood/openskp). Guarda en formato
+nativo `.ztz` y sigue abriendo los `.igz` de IngeTrazo. En
 desarrollo temprano, respaldado por ~870 tests. Software libre GPL-3.0, hecho
 en Perú. Más en [docs/](docs/).
 
 ---
 
-*IngeTrazo is an independent project, written from scratch and not affiliated
+*Zentrazo is a fork of IngeTrazo, an independent project, written from scratch and not affiliated
 with any other software vendor; the file formats it reads belong to their
-respective owners. IngeTrazo es un proyecto independiente, escrito desde cero y
+respective owners. Zentrazo es una bifurcación de IngeTrazo, un proyecto independiente, escrito desde cero y
 sin relación con otros fabricantes de software; los formatos de archivo que lee
 pertenecen a sus respectivos dueños.*

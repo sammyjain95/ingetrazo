@@ -2,7 +2,7 @@
 # Copyright (C) 2026 moominot and IngeTrazo contributors.
 # Adapted from moominot's «dc_tools» extension (GPL-3.0-or-later,
 # https://github.com/moominot/ingetrazo-skp-dc-import).
-"""IngeTrazo groups ⇄ the evaluator: redraw an imported dynamic component.
+"""Zentrazo groups ⇄ the evaluator: redraw an imported dynamic component.
 
 :func:`redraw_group` reads an imported component (``group.ext[KEY]`` on its
 placements, as the importer leaves it), redraws it with :mod:`.redraw` and
@@ -11,7 +11,7 @@ command, so undo puts the old one back whole. Meshes are shared with the old
 tree, except the own faces of a part whose contents stretched (baked, as
 a .skp file bakes them into the definition).
 
-Units: IngeTrazo works in metres, the .skp dictionaries in inches.
+Units: Zentrazo works in metres, the .skp dictionaries in inches.
 """
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Native Windows taskbar recents, with Windows-owned pinning and removal.
 
-Use shell links so an imported SKP always reopens in IngeTrazo, even when
+Use shell links so an imported SKP always reopens in Zentrazo, even when
 another program is the default handler. No third-party COM package is needed.
 Nothing touches the shell until initialize() is called by the GUI entry point.
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 from uuid import UUID
 
 # Stable across upgrades; must match the installer's shortcut/ProgID properties.
-APP_ID = "IngeTrazo.IngeTrazo"
+APP_ID = "Zentrazo.Zentrazo"
 _active_app_id: str | None = None
 _log = logging.getLogger(__name__)
 
@@ -162,7 +162,7 @@ def add_recent_document(path) -> bool:
         return False
     try:
         document = Path(path).resolve()
-        if document.suffix.lower() not in {".igz", ".skp"} or not document.is_file():
+        if document.suffix.lower() not in {".ztz", ".igz", ".skp"} or not document.is_file():
             return False
         executable, arguments = _launch_command(document)
         with _com() as ole32, _shell_link(ole32) as link:

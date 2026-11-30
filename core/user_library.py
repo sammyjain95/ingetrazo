@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""Your own component library: folders of ``.igz`` files on your disk or
+"""Your own component library: folders of ``.ztz`` files on your disk or
 your network, browsed as a tree in the Components tray (#1088, #354).
 
 The online library (:mod:`core.library`) is somebody else's catalogue;
 this one is yours. There is no database and no index: the FOLDERS are the
-categories. A subfolder is a branch, an ``.igz`` file is a component, and
+categories. A subfolder is a branch, a ``.ztz`` file is a component, and
 the tree is read from the disk each time — so a library can be kept on a
 shared drive for a whole office, sorted in the file manager, copied to a
 USB stick or put under version control, and the tray shows what is there.
 
 Each file is one component: «Save to My Library» writes ONE definition
 (:func:`save_component`), and inserting a file brings it in as one
-component, the way File ▸ Import ▸ IngeTrazo document does — so a library
+component, the way File ▸ Import ▸ Zentrazo document does — so a library
 file is also an ordinary document you can open and edit.
 
 The folders it reads are a list kept in the settings
@@ -34,7 +34,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 #: The files the library lists.
-SUFFIX = ".igz"
+SUFFIX = ".ztz"
+#: Legacy IngeTrazo components still open: listed, never written.
+LEGACY_SUFFIX = ".igz"
 #: Where the list of folders is kept (QSettings).
 SETTINGS_KEY = "user_library/folders"
 #: Where the last save went, so the next one starts there.
@@ -74,7 +76,7 @@ class Node:
 
 # ---- which folders ------------------------------------------------------
 def default_folder() -> Path:
-    """``Documents/IngeTrazo/Components``: where a library starts when the
+    """``Documents/Zentrazo/Components``: where a library starts when the
     user has not chosen one. Created only when something is saved to it."""
     docs = ""
     try:
@@ -84,7 +86,7 @@ def default_folder() -> Path:
     except Exception:  # noqa: BLE001 - no Qt: fall back to the home
         docs = ""
     base = Path(docs) if docs else Path.home() / "Documents"
-    return base / "IngeTrazo" / "Components"
+    return base / "Zentrazo" / "Components"
 
 
 def _settings():
@@ -200,7 +202,7 @@ def _fill(node: Node, depth: int, budget: list) -> None:
         try:
             if e.is_dir():
                 dirs.append(e)
-            elif e.is_file() and e.name.lower().endswith(SUFFIX):
+            elif e.is_file() and e.name.lower().endswith((SUFFIX, LEGACY_SUFFIX)):
                 files.append(e)
             else:
                 continue
@@ -260,7 +262,7 @@ def safe_name(name: str) -> str:
 
 
 def unique_path(folder, stem: str, suffix: str = SUFFIX) -> Path:
-    """``folder/stem.igz``, or ``stem (2).igz``… when that is taken."""
+    """``folder/stem.ztz``, or ``stem (2).ztz``… when that is taken."""
     folder = Path(folder)
     stem = safe_name(stem)
     p = folder / f"{stem}{suffix}"
@@ -279,11 +281,12 @@ def new_folder(parent, name: str) -> Path:
 
 
 def rename(path, new_name: str) -> Path:
-    """Rename a component file (its ``.igz`` stays) or a folder. Raises
-    ``FileExistsError`` when the new name is taken, ``OSError`` otherwise."""
+    """Rename a component file (its own suffix stays: a legacy ``.igz``
+    stays ``.igz``) or a folder. Raises ``FileExistsError`` when the new
+    name is taken, ``OSError`` otherwise."""
     path = Path(path)
     stem = safe_name(new_name)
-    target = path.with_name(stem + (SUFFIX if path.is_file() else ""))
+    target = path.with_name(stem + (path.suffix if path.is_file() else ""))
     if target == path:
         return path
     same_entry = (target.exists() and os.path.normcase(str(target))
@@ -303,7 +306,7 @@ def move_into(path, folder) -> Path:
         return path
     if path.is_dir() and is_inside(folder, [path]):
         raise ValueError(str(path))
-    suffix = SUFFIX if path.is_file() else ""
+    suffix = path.suffix if path.is_file() else ""
     stem = path.stem if path.is_file() else path.name
     target = unique_path(folder, stem, suffix=suffix)
     import shutil
@@ -373,7 +376,7 @@ def save_component(definition, src_scene, path) -> Path:
     own, creating the folder when needed. Returns the path written."""
     from formats import igz
     path = Path(path)
-    if path.suffix.lower() != SUFFIX:
+    if path.suffix.lower() not in (SUFFIX, LEGACY_SUFFIX):
         path = path.with_name(path.name + SUFFIX)
     path.parent.mkdir(parents=True, exist_ok=True)
     igz.save_scene(component_scene(definition, src_scene), path)

@@ -1,4 +1,4 @@
-# IngeTrazo
+# Zentrazo
 
 Bahasa Indonesia · [English](README.md) · [Español](README.md#en-español)
 
@@ -210,7 +210,7 @@ tersebut, seperti pengelola ekstensi, sudah tersedia. Periksa
 [ROADMAP.md](ROADMAP.md) dan [CHANGELOG.md](CHANGELOG.md) untuk status
 pengembangan dan perubahan terbaru.
 
-## Mengapa IngeTrazo dibuat
+## Mengapa Zentrazo dibuat
 
 Insinyur sipil yang bekerja di Linux belum memiliki banyak pilihan aplikasi
 pemodelan 3D native: program yang umum dipakai sering tidak menyediakan versi

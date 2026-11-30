@@ -168,7 +168,7 @@ def takeoff(scene, document: str = "", classes=None,
             "metrado": _measure(*object_metrado(obj)),
         })
     return {"schema": SCHEMA, "version": VERSION,
-            "source": {"app": "IngeTrazo", "document": document,
+            "source": {"app": "Zentrazo", "document": document,
                        "namespace": scene.ifc_namespace},
             "elements": elements}
 

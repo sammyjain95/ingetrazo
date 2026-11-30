@@ -35,7 +35,7 @@ expose the model:
 - **"Sticky geometry"** (auto-merge) + **Groups/Components** to isolate from it.
 
 So they use a **shared-vertex, non-manifold B-rep** — *not* a textbook
-(manifold) half-edge. IngeTrazo arrived at the same conceptual model by
+(manifold) half-edge. Zentrazo arrived at the same conceptual model by
 dogfooding; the difference is purely implementation (rediscovered vs persistent
 connectivity). The migration target below is essentially that model.
 
@@ -71,7 +71,7 @@ index, separate); it also requires choosing a **non-manifold policy**.
 `core/edits.py` (planner stops simulating by position), `core/history.py`
 (commands by reference), `core/triangulate.py` (minor input adaptation),
 `tools/pushpull.py` (push/pull rewritten over incidence), `views/viewport/`
-(render reads `Vertex.position`), `formats/igz.py` (indexed schema + `.igz`
+(render reads `Vertex.position`), `formats/igz.py` (indexed schema + `.ztz`
 migration), `tests/` (many rewritten). Roughly half the core plus tests.
 
 ## Migration strategy — incremental behind a facade (never a big bang)
@@ -87,7 +87,7 @@ and runnable.
   add edge/face/weld → split → move → push/pull. Each step: green tests + running
   app.
 - **M3 — Delete the legacy model + `_key` matching** once nothing uses it.
-- **M4 — New serialization + `.igz` migration.**
+- **M4 — New serialization + `.ztz` migration.**
 
 ## Effort (focus sessions, no visible features — pure foundation)
 
@@ -111,7 +111,7 @@ the full refactor, and leaves Level C open without commitment.
 - **M1 (done):** `mesh.Face` exposes `.vertices` / `.holes` as positions
   (storage stays vertex loops `loop` / `hole_loops`), so a `Mesh` is read-
   compatible with the legacy consumers. Proven by feeding a `Mesh` straight to
-  `formats.igz.save_scene` (the real save path reads `.edges`→`.a/.b` and
+  `formats.ztz.save_scene` (the real save path reads `.edges`→`.a/.b` and
   `.faces`→`.vertices/.holes/.triangulate`). App still untouched.
 - **M2 (started):** mutation operations on the Mesh, built and tested in
   parallel before the live Scene/Command swap.
@@ -149,5 +149,5 @@ the full refactor, and leaves Level C open without commitment.
     builds throwaway position-valued `Edge`/`Face` to *simulate* a batch before
     its commands run — so `core.geometry` can't be deleted cleanly without
     relocating those simulation value types (~8 tests construct them too). The
-    swap's benefit is already realized. **M4:** indexed `.igz` serialization
+    swap's benefit is already realized. **M4:** indexed `.ztz` serialization
     (more concrete value; OBJ/glTF/IFC-friendly).

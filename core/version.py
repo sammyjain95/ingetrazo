@@ -9,4 +9,4 @@ __version__ = "0.6.4.2"
 #: ``Python-urllib/3.x``, so a download that does not say who it is comes
 #: back Forbidden — which is how the online component library reached the
 #: live site and found nothing.
-USER_AGENT = f"IngeTrazo/{__version__} (+https://ingetrazo.com)"
+USER_AGENT = f"Zentrazo/{__version__} (+https://ingetrazo.com)"

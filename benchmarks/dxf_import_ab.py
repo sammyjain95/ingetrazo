@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Import one DXF with the IngeTrazo tree on sys.path[0]; print one JSON line:
+"""Import one DXF with the Zentrazo tree on sys.path[0]; print one JSON line:
 time, groups, faces, open edges, total area, faces per part."""
 import json, os, sys, time
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")

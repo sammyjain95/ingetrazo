@@ -19,7 +19,7 @@ items (texto, cajetín, imagen) son 2D puro. Todo se exporta a PDF con métricas
 físicas exactas (`QPdfWriter`) o a la impresora. Las composiciones viven
 DENTRO del `.igz`, como QGIS guarda sus layouts en el proyecto.
 
-## El mapeo QGIS → IngeTrazo
+## El mapeo QGIS → Zentrazo
 
 | QGIS | IngeTrazo | de dónde sale |
 |---|---|---|

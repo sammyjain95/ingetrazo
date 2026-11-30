@@ -3,7 +3,7 @@
 """Ask Windows for the discrete GPU on hybrid laptops.
 
 A laptop with an Intel iGPU and an NVIDIA/AMD dGPU starts every unknown
-program on the Intel chip; IngeTrazo then orbits at a crawl while the RTX
+program on the Intel chip; Zentrazo then orbits at a crawl while the RTX
 sits idle. Windows keeps the per-program choice the user makes in
 Settings ▸ System ▸ Display ▸ Graphics as a string value under
 ``HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences`` (name: the

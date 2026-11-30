@@ -53,7 +53,7 @@ def filename(project, extension="ifc", overrides=None):
         raise ValueError("EK-2: unsupported document type")
     if int(fields[7]) < 1:
         raise ValueError("EK-2: sequence starts at 01")
-    if extension.lower() not in ("ifc", "pdf", "json", "html", "igz"):
+    if extension.lower() not in ("ifc", "pdf", "json", "html", "igz", "ztz"):
         raise ValueError("Unsupported delivery extension")
     return "_".join(fields) + "." + extension.lower()
 
@@ -328,8 +328,8 @@ def geometry_checks(scene, objects):
 def model_fingerprint(scene):
     """Hash document content without review/receipts/camera (no scene mutation)."""
     from formats import igz
-    with tempfile.TemporaryDirectory(prefix="ingetrazo-fingerprint-") as folder:
-        path = Path(folder) / "model.igz"
+    with tempfile.TemporaryDirectory(prefix="zentrazo-fingerprint-") as folder:
+        path = Path(folder) / "model.ztz"
         igz.save_scene(scene, path)
         data, archive = igz._read_document(path)
         try:

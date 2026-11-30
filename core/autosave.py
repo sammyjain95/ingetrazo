@@ -2,11 +2,11 @@
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
 """Auto-save recovery slots — the usual General ▸ Auto-save, our way.
 
-One ``.igz`` slot per document in the user data dir (NOT beside the
+One ``.ztz`` slot per document in the user data dir (NOT beside the
 document: the project folder may live in a syncing drive — pCloud has
 truncated mid-write files there before — and recovery files are session
 state, not project files). The slot's name is the document's stem plus a
-hash of its absolute path, so two ``casa.igz`` in different folders never
+hash of its absolute path, so two ``casa.ztz`` in different folders never
 share a slot; a document with no path yet uses the ``untitled`` slot.
 
 The invariant that makes recovery detection trivial: **a slot exists only
@@ -39,10 +39,10 @@ def _app_data_base() -> Path:
     ``argv[0]`` and a different folder again.
     """
     if sys.platform == "win32" and os.environ.get("APPDATA"):
-        return Path(os.environ["APPDATA"]) / "IngeTrazo" / "IngeTrazo"
+        return Path(os.environ["APPDATA"]) / "Zentrazo" / "Zentrazo"
     from PySide6.QtCore import QStandardPaths
     return Path(QStandardPaths.writableLocation(
-        QStandardPaths.AppDataLocation) or str(Path.home() / ".ingetrazo"))
+        QStandardPaths.AppDataLocation) or str(Path.home() / ".zentrazo"))
 
 
 def autosave_dir() -> Path:
@@ -55,15 +55,15 @@ def slot_for(path: Path | None, untitled: int = 1) -> Path:
     """The recovery slot for a document (``None`` = an unsaved document).
 
     With several projects open in tabs (#1066) each untitled one has its
-    own slot: ``untitled`` 1 is the classic ``untitled.igz``, the others
-    ``untitled-<n>.igz``."""
+    own slot: ``untitled`` 1 is the classic ``untitled.ztz``, the others
+    ``untitled-<n>.ztz``."""
     if path is None:
         n = max(1, int(untitled or 1))
-        return autosave_dir() / ("untitled.igz" if n == 1
-                                 else f"untitled-{n}.igz")
+        return autosave_dir() / ("untitled.ztz" if n == 1
+                                 else f"untitled-{n}.ztz")
     p = Path(path).absolute()
     digest = hashlib.sha1(str(p).encode("utf-8")).hexdigest()[:8]
-    return autosave_dir() / f"{p.stem}-{digest}.igz"
+    return autosave_dir() / f"{p.stem}-{digest}.ztz"
 
 
 def write(scene, path: Path | None, untitled: int = 1) -> Path:
@@ -85,8 +85,8 @@ def pending_untitled() -> list:
     pairs in slot order."""
     import re
     found = []
-    for slot in autosave_dir().glob("untitled*.igz"):
-        m = re.fullmatch(r"untitled(?:-(\d+))?\.igz", slot.name)
+    for slot in autosave_dir().glob("untitled*.ztz"):
+        m = re.fullmatch(r"untitled(?:-(\d+))?\.ztz", slot.name)
         if m:
             found.append((int(m.group(1) or 1), slot))
     return sorted(found)

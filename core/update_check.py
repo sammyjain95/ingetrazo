@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""Is a newer IngeTrazo out? Asks GitHub for the latest published release.
+"""Is a newer Zentrazo out? Asks GitHub for the latest published release.
 
 The release page is the one thing every release already publishes, so this
 adds no step to it. A draft or a pre-release is never "latest" there. Only the

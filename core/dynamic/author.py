@@ -2,7 +2,7 @@
 # Copyright (C) 2026 moominot and IngeTrazo contributors.
 # Adapted from moominot's «dc_tools» extension (GPL-3.0-or-later,
 # https://github.com/moominot/ingetrazo-skp-dc-import).
-"""Authoring dynamic components in IngeTrazo, in the .skp format.
+"""Authoring dynamic components in Zentrazo, in the .skp format.
 
 The attributes live where the .skp importer puts them: ``group.ext[KEY]``,
 ``definition_attributes`` + ``instance_attributes`` (the instance wins), with

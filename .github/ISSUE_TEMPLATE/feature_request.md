@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for IngeTrazo
+about: Suggest an idea for Zentrazo
 title: ''
 labels: enhancement
 assignees: ''
