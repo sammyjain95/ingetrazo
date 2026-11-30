@@ -1,7 +1,7 @@
 """Light / dark UI chrome that follows the desktop, or a fixed choice.
 
 Window ▸ Preferences ▸ Theme stores the General setting ``theme``: ``dark`` (the
-default — IngeTrazo's look, Marco 2026-09-22: the user opts into the rest),
+default — Zentrazo's look, Marco 2026-09-22: the user opts into the rest),
 ``light``, ``slate`` (see below), or ``system``, which follows the OS colour
 scheme and flips live when the user switches it — GNOME/KDE portals, Windows
 10/11 and macOS all report it to Qt through ``QStyleHints.colorScheme``.
@@ -22,7 +22,7 @@ opt-in neutral mid-dark grey with one application-wide stylesheet
 (:data:`SLATE_SHEET`) for the chrome Qt draws on its own — toolbars, menus,
 docks, the status bar, buttons, fields and scroll bars; being app-wide, the
 panels, toolbars and docks added later or by extensions get the same look.
-Tabs keep IngeTrazo's own. Dark and Light keep no app stylesheet at all: on
+Tabs keep Zentrazo's own. Dark and Light keep no app stylesheet at all: on
 Windows any one makes Qt paint the checked tool in the desktop's accent.
 
 What every theme shares is drawn by :class:`ChromeStyle`: the toolbars' grip
@@ -45,7 +45,7 @@ STUDIO = "studio"
 THEMES = (SYSTEM, LIGHT, DARK, SLATE, SOLARIZED, CAMPBELL, SAND, STUDIO)
 _KEY = "theme"          # a General setting: core.general_settings (#266)
 
-# The one accent both themes share — selection and the IngeTrazo blue.
+# The one accent both themes share — selection and the Zentrazo blue.
 _HIGHLIGHT = QColor(42, 93, 143)
 
 # ---- accent colour of the icons and toolbars --------------------------------
@@ -57,7 +57,7 @@ _HIGHLIGHT = QColor(42, 93, 143)
 # change until they choose one.
 ORANGE, SYSTEM_ACCENT = "orange", "system"
 ACCENTS = (
-    (ORANGE, "IngeTrazo orange", (243, 115, 41)),
+    (ORANGE, "Zentrazo orange", (243, 115, 41)),
     ("blue", "Blue", (53, 132, 228)),
     ("green", "Green", (46, 160, 67)),
     ("red", "Red", (224, 27, 36)),
@@ -70,7 +70,7 @@ ACCENTS = (
 )
 _ACCENT_KEY = "accent"  # a General setting, like the theme
 # The desktop's accent, read before apply_theme replaces the palette with
-# IngeTrazo's own (Windows 11, macOS and the portals hand it to Qt there).
+# Zentrazo's own (Windows 11, macOS and the portals hand it to Qt there).
 _system_accent: QColor | None = None
 
 
@@ -120,7 +120,7 @@ def save_theme(mode: str) -> None:
 
 def is_dark(mode: str, system_scheme: Qt.ColorScheme) -> bool:
     """Which palette a mode resolves to. The system saying nothing (an old
-    desktop, a bare X session) keeps the dark chrome IngeTrazo always had."""
+    desktop, a bare X session) keeps the dark chrome Zentrazo always had."""
     if mode == LIGHT:
         return False
     if mode == DARK:
@@ -170,7 +170,7 @@ def light_palette() -> QPalette:
     # fields almost white, frames and lines a quiet light grey, text a very
     # dark grey (0.6.1, after a light ribbon the user showed).
     window = QColor(0xed, 0xee, 0xf0)
-    # The text keeps IngeTrazo's own near black: the rows' eye, padlock and
+    # The text keeps Zentrazo's own near black: the rows' eye, padlock and
     # target are drawn in it, and a lighter grey washed them out at 16 px
     # (the Browser, the Layers drop-down).
     text = QColor(20, 22, 26)
@@ -281,7 +281,7 @@ SHEET_THEMES = {SLATE: SLATE_COLOURS,
 #: Those of them that are light.
 LIGHT_SHEET_THEMES = frozenset({SAND})
 #: What a theme of its own colour adds: the icons' ink, the selection, its
-#: text and the links. Slate keeps IngeTrazo's blue.
+#: text and the links. Slate keeps Zentrazo's blue.
 SHEET_EXTRAS = {
     SLATE: {"ink": "#c3c4c7"},
     SOLARIZED: {"ink": "#93a1a1", "highlight": "#268bd2", "link": "#2aa198"},
@@ -412,7 +412,7 @@ def app_sheet(mode: str) -> str:
 
 
 #: The active tool's outline on each theme: a thin, quiet grey border and
-#: nothing inside, as IngeTrazo always had it — Fusion's bright edge read
+#: nothing inside, as Zentrazo always had it — Fusion's bright edge read
 #: too heavy, a fill too loud (the user, 0.6.1).
 ACTIVE_COLOURS = {DARK: "#5b6676", LIGHT: "#a7aeb8",
                   **{k: c["active"] for k, c in SHEET_THEMES.items()}}
@@ -441,7 +441,7 @@ ICON_INK_CHOICES = (
     ("light_grey", "Light grey", (184, 188, 194)),
     ("dark_grey", "Dark grey", (85, 89, 95)),
     ("black", "Black", (24, 26, 30)),
-    ("orange", "IngeTrazo orange", (243, 115, 41)),
+    ("orange", "Zentrazo orange", (243, 115, 41)),
     ("blue", "Blue", (53, 132, 228)),
     ("green", "Green", (46, 160, 67)),
     ("red", "Red", (224, 27, 36)),

@@ -79,7 +79,7 @@ _REST_MODES = (("normal", "Show normally"), ("fade", "Fade"),
                ("hide", "Hide (fastest)"))
 _UNITS_FOR_NEW_KEY = "units/use_for_new_documents"
 _DEFAULTS_NOTE = (
-    "Puts the settings of this window back to how IngeTrazo comes. "
+    "Puts the settings of this window back to how Zentrazo comes. "
     "Nothing is saved until you press OK. The language, the AI Assistant, "
     "the keyboard shortcuts and the units of the open document stay as "
     "they are.")
@@ -125,7 +125,7 @@ class PreferencesDialog(QDialog):
     def __init__(self, window) -> None:
         super().__init__(window)
         self._window = window
-        self.setWindowTitle(tr("Preferences") + " — IngeTrazo")
+        self.setWindowTitle(tr("Preferences") + " — Zentrazo")
         self.setMinimumWidth(440)
         st = QSettings()
 
@@ -140,7 +140,7 @@ class PreferencesDialog(QDialog):
         self._lang.addItem(tr("Same as the system"), SYSTEM_LANGUAGE)
         for code in available_languages():
             self._lang.addItem(_LANGUAGE_NAMES.get(code, code), code)
-        pending = str(st.value("language") or SYSTEM_LANGUAGE)
+        pending = str(st.value("language") or "en")  # fresh install: English
         self._lang.setCurrentIndex(max(0, self._lang.findData(pending)))
         form.addRow(tr("Language:"), self._lang)
 
@@ -299,7 +299,7 @@ class PreferencesDialog(QDialog):
         from core.update_check import auto_enabled, store_managed
         self._check_updates = QCheckBox(tr("Check for new versions at startup"))
         self._check_updates.setToolTip(tr(
-            "Once a day, IngeTrazo asks GitHub for the latest version number. "
+            "Once a day, Zentrazo asks GitHub for the latest version number. "
             "Nothing about you or your files is sent."))
         self._check_updates.setChecked(auto_enabled(st))
         # Into the form, or nowhere: setVisible(True) while it had no
@@ -447,7 +447,7 @@ class PreferencesDialog(QDialog):
         self._rust.setChecked(str(_gs.value(_native.SETTING, _native.DEFAULT, st)) == "1")
         if _native.available() is None:
             self._rust.setEnabled(False)
-            self._rust.setToolTip(tr("This build of IngeTrazo does not carry "
+            self._rust.setToolTip(tr("This build of Zentrazo does not carry "
                                      "the Rust engine."))
         else:
             self._rust.setToolTip(tr(
@@ -485,7 +485,7 @@ class PreferencesDialog(QDialog):
         status.setWordWrap(True)
         form.addRow("", status)
         # Live reading: nobody on the team has a device, so an owner can say
-        # which number each move of the cap changes and which way IngeTrazo
+        # which number each move of the cap changes and which way Zentrazo
         # takes it — one look settles a sign (#108, the 12-10 video).
         if name:
             hint = QLabel(tr("Live reading — move the cap one way at a time:"))
@@ -756,7 +756,7 @@ class PreferencesDialog(QDialog):
             "Apply the changes and keep Preferences open, to try several "
             "options one after another."))
         self._apply_btn.clicked.connect(self.apply)
-        # Back to how IngeTrazo comes: only the controls change, so OK
+        # Back to how Zentrazo comes: only the controls change, so OK
         # saves it and Cancel still touches nothing.
         self._defaults_btn = buttons.addButton(tr("Restore defaults"),
                                                QDialogButtonBox.ResetRole)
@@ -812,7 +812,7 @@ class PreferencesDialog(QDialog):
 
     def _show_ndof_read(self, sample, _dt) -> None:
         self._ndof_read.setText(tr(
-            "IngeTrazo: right {r:+.2f}  up {u:+.2f}  forward {f:+.2f}  "
+            "Zentrazo: right {r:+.2f}  up {u:+.2f}  forward {f:+.2f}  "
             "tilt {t:+.2f}  twist {s:+.2f}", r=sample.right, u=sample.up,
             f=sample.forward, t=sample.tilt, s=sample.spin))
 
@@ -1000,7 +1000,7 @@ class PreferencesDialog(QDialog):
         img = QImage(path)
         if img.isNull() or img.height() == 0:
             QMessageBox.warning(self, tr("Scale figure"),
-                                tr("That file is not a picture IngeTrazo can read."))
+                                tr("That file is not a picture Zentrazo can read."))
             return False
         if not img.hasAlphaChannel():
             QMessageBox.information(
@@ -1170,7 +1170,7 @@ class PreferencesDialog(QDialog):
                 set_language(lang)
                 QMessageBox.information(
                     self, tr("Language changed"),
-                    tr("Restart IngeTrazo to apply the new language."))
+                    tr("Restart Zentrazo to apply the new language."))
 
         # Theme: applies at once (a no-op re-apply is cheap).
         from views.theme import apply_theme, save_theme, saved_theme
@@ -1239,7 +1239,7 @@ class PreferencesDialog(QDialog):
             _native.chosen_by_user(st)
             QMessageBox.information(
                 self, tr("Rust engine"),
-                tr("Restart IngeTrazo to switch the engine."))
+                tr("Restart Zentrazo to switch the engine."))
         setup = getattr(self._window, "_setup_autosave", None)
         if callable(setup):
             setup()                     # re-arm the timer with the new pace

@@ -107,7 +107,7 @@ class MacConnexionBackend(QObject):
             # Manual activation follows Qt focus, including when launched
             # as python main.py rather than as a named macOS app bundle.
             self.client_id = self.lib.RegisterConnexionClient(
-                MANUAL_CLIENT, b"\x09IngeTrazo", 1, 0x3FFF)
+                MANUAL_CLIENT, b"\x08Zentrazo", 1, 0x3FFF)
             if not self.client_id:
                 self.close()
                 return False

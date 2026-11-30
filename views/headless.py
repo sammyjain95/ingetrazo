@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
-"""IngeTrazo with nobody at the screen: the window-less command line
+"""Zentrazo with nobody at the screen: the window-less command line
 (``-i … -p``), ``--headless`` (an instance an agent drives over the AI
 bridge) and the bridge's own ``open_document``.
 

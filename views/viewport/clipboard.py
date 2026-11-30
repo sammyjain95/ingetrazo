@@ -98,7 +98,7 @@ class ClipboardMixin:
         edge_polygon = [bool(getattr(edge, "polygon", False)) for edge in edges]
         if any(edge_polygon):
             self.clipboard["edge_polygon"] = edge_polygon
-        # Also on the system clipboard, so another IngeTrazo window can
+        # Also on the system clipboard, so another Zentrazo window can
         # paste it (issue #76); encoded only if that window asks.
         from formats import clip as clip_transfer
         clip_transfer.publish(self.clipboard)

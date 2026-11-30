@@ -9,7 +9,7 @@ from PySide6.QtGui import QActionGroup
 from core.i18n import tr
 
 PROFILES = {
-    "original": "Original IngeTrazo",
+    "original": "Original Zentrazo",
     "cad": "CAD / Technical Drawing",
     "bim": "BIM / Building Modeling",
     "simple": "Easy 3D Modeling",
