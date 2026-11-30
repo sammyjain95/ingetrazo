@@ -1,6 +1,6 @@
 # Turkish localization and workspace guide
 
-This contribution adds Turkish (`tr`, Türkçe) without changing IngeTrazo's
+This contribution adds Turkish (`tr`, Türkçe) without changing Zentrazo's
 identity, document format, command IDs, shortcuts or IFC schema. Language
 selection uses the existing restart-based preference. Qt's own Turkish
 catalogue translates standard buttons without translating shortcut key names.
@@ -99,7 +99,7 @@ translation/system-language/Qt-translator tests plus
 `tests/test_turkish_workspace.py`, BIM, units and IFC suites.
 
 The new regressions cover system locale and saved language, fallback, IFC
-picker data, tag-as-you-draw, `.igz` persistence, IFC export, decimal-comma
+picker data, tag-as-you-draw, `.ztz` persistence, IFC export, decimal-comma
 takeoff, profile switching/restoration/persistence, folded-sidebar recovery,
 unchanged shortcuts, skipped introduction, future-document defaults and
 bilingual command discovery. See the accompanying validation report for
@@ -126,4 +126,4 @@ Further iterations can add deeper guided tasks and more aliases based on
 domain feedback. Branding, app IDs, icons and update channels are unchanged.
 
 Turkish contribution: [h-skycloud](https://github.com/h-skycloud), building
-on IngeTrazo by Marco Sumari Tellez and contributors, GPL-3.0-or-later.
+on Zentrazo by Marco Sumari Tellez and contributors, GPL-3.0-or-later.

@@ -82,7 +82,7 @@ class _OpenSkpBackend:
             # repo moved and ~/openskp died) otherwise degrades every .skp
             # to the Wine converter and reads as "slow / does not open".
             import sys
-            print(f"IngeTrazo: openskp backend unavailable ({exc!r}); "
+            print(f"Zentrazo: openskp backend unavailable ({exc!r}); "
                   f".skp imports fall back to the external converter",
                   file=sys.stderr)
             return False

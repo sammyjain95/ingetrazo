@@ -1,6 +1,6 @@
 # Performance plan — native-modeller fluidity
 
-*Written 2026-08-25, after the piscina.igz marathon. Owner benchmark
+*Written 2026-08-25, after the piscina.ztz marathon. Owner benchmark
 (Marco): "the reference native modeller feels ~2× smoother overall" on the same laptop
 (Radeon 780M, Wayland). Goal: close that gap on real project scenes
 (200–400k faces) — not on synthetic million-face torture tests.*
@@ -87,7 +87,7 @@ per-instance.*
 *Gate: hover ≤ 10 ms on piscina; zoom gesture start indistinguishable
 from mid-burst.*
 
-### P4 — Async the stalls — LANDED 2026-08-25 (disk chunk cache: hedge 8.5→0.47 s, scene chunks ~7-8→~1.5 s warm; tile uploads paced 6→2/frame. Remaining: the .igz parse itself (~8 s) is now the cold-open floor)
+### P4 — Async the stalls — LANDED 2026-08-25 (disk chunk cache: hedge 8.5→0.47 s, scene chunks ~7-8→~1.5 s warm; tile uploads paced 6→2/frame. Remaining: the .ztz parse itself (~8 s) is now the cold-open floor)
 - Tile/texture uploads staged through PBOs or split across frames
   (≤ 2 ms of upload per frame) — kills the 100 ms zoom hitch.
 - Progressive cold start: paint what is chunked, build remaining group

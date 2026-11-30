@@ -64,7 +64,7 @@ Date: 2026-11-05. Base: `e61132a7f8a098ca77fb6b0e7cac488c1bd410cb`.
 - Language selection/system locale, English fallback and Qt Turkish
   standard buttons; shortcut key names remain unchanged.
 - Code-plus-label IFC selection, canonical-code item data, tag-as-you-draw,
-  `.igz` save/reload, IFC export and document-specific decimal-comma display.
+  `.ztz` save/reload, IFC export and document-specific decimal-comma display.
 - Four opt-in workspace profiles; switching, saved customization, restoring
   Original, folded-sidebar recovery and unchanged keyboard assignments.
 - Skipped introduction changes neither layout nor units; the opt-in metric

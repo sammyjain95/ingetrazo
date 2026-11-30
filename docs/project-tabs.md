@@ -188,7 +188,7 @@ Closing the last project leaves the work area empty and hatched, with only
 no sheets strip, no tools.
 
 **+**, **File ▸ New**, **File ▸ Open** or a document dragged onto the area
-(.igz, .dae, .skp, .dxf, .dwg, and the types of the extensions installed)
+(.ztz, .dae, .skp, .dxf, .dwg, and the types of the extensions installed)
 bring a project back, and the panels come back as they were. Quitting from
 the empty area keeps the panel arrangement for the next session.
 

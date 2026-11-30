@@ -68,7 +68,7 @@ Implementation base: `b15899a` (the persistent identity contribution).
   surfaces, Turkish names, unsupported schemas, spatial aggregation and
   save-dialog selection/cancellation were also checked.
 - A 4 × 0.25 × 2.6 m wall retained all **11 IfcRoot GlobalIds** when switching
-  between IFC4 and IFC4.3 ADD2, including after `.igz` save/reopen. Independent
+  between IFC4 and IFC4.3 ADD2, including after `.ztz` save/reopen. Independent
   volume remained **2.6 m³**.
 - **38 passed** in a temporary merge with the Turkish contribution
   (`5eea8af`): identity/workspace tests, export-dialog tests and two additional

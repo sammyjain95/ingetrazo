@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Marco Sumari Tellez and IngeTrazo contributors.
 #
-# Build the IngeTrazo Linux artifacts: a single-file AppImage and a plain
+# Build the Zentrazo Linux artifacts: a single-file AppImage and a plain
 # tarball of the same PyInstaller bundle.
 #
 #     packaging/build-appimage.sh [outdir]
 #
 # Needs: the project venv with the runtime deps. Downloads appimagetool on
 # first run. (Adapted from IngeCAD's packaging/build-appimage.sh — keep the
-# two in sync; the only structural differences are that IngeTrazo has no
+# two in sync; the only structural differences are that Zentrazo has no
 # vendored converter binaries and its spec lives at the repo root.)
 #
 # WHERE TO BUILD THIS: an AppImage links against the glibc of the machine
@@ -20,16 +20,16 @@ set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 OUT=${1:-$ROOT/dist}
-WORK=${INGETRAZO_BUILD_DIR:-$ROOT/build}
+WORK=${ZENTRAZO_BUILD_DIR:-$ROOT/build}
 PYTHON=${PYTHON:-$ROOT/venv/bin/python}
 ARCH=${ARCH:-x86_64}
 
 cd "$ROOT"
 VERSION=$("$PYTHON" -c 'from core.version import __version__; print(__version__)')
-APPDIR="$WORK/IngeTrazo.AppDir"
-APPIMAGE="$OUT/IngeTrazo-$VERSION-$ARCH.AppImage"
+APPDIR="$WORK/Zentrazo.AppDir"
+APPIMAGE="$OUT/Zentrazo-$VERSION-$ARCH.AppImage"
 
-echo "==> IngeTrazo $VERSION -> $APPIMAGE"
+echo "==> Zentrazo $VERSION -> $APPIMAGE"
 
 echo "==> PyInstaller"
 "$PYTHON" -m PyInstaller --version >/dev/null 2>&1 \
@@ -37,52 +37,52 @@ echo "==> PyInstaller"
 rm -rf "$APPDIR" "$WORK/pyi"
 "$PYTHON" -m PyInstaller --noconfirm \
     --distpath "$WORK/pyi" --workpath "$WORK/pyi-work" \
-    ingetrazo.spec
+    zentrazo.spec
 
 echo "==> the bundle finds its own data"
 # Before wrapping it in an AppImage, ask the bundle itself. A missing shader
 # or texture starts fine and only fails when the user needs it.
-"$WORK/pyi/ingetrazo/ingetrazo" --check
+"$WORK/pyi/zentrazo/zentrazo" --check
 
 echo "==> tarball"
 # The same bundle, without the AppImage wrapper: extract and run. For users
 # whose distro lacks FUSE (the classic AppImage complaint) or who want to
 # unpack under /opt. Ships the desktop file and icon for manual integration.
-TARDIR="$WORK/IngeTrazo-$VERSION"
-TARBALL="$OUT/IngeTrazo-$VERSION-linux-$ARCH.tar.gz"
+TARDIR="$WORK/Zentrazo-$VERSION"
+TARBALL="$OUT/Zentrazo-$VERSION-linux-$ARCH.tar.gz"
 rm -rf "$TARDIR"
 mkdir -p "$TARDIR" "$OUT"
-cp -a "$WORK/pyi/ingetrazo/." "$TARDIR/"
-cp packaging/ingetrazo.desktop resources/icons/ingetrazo_256.png "$TARDIR/"
+cp -a "$WORK/pyi/zentrazo/." "$TARDIR/"
+cp packaging/zentrazo.desktop resources/icons/zentrazo_256.png "$TARDIR/"
 cat > "$TARDIR/README.txt" <<'TXT'
-IngeTrazo — portable Linux build
+Zentrazo — portable Linux build
 ================================
 
-Run it:            ./ingetrazo          (or: ./ingetrazo model.igz)
-Self-diagnosis:    ./ingetrazo --check
+Run it:            ./zentrazo          (or: ./zentrazo model.ztz)
+Self-diagnosis:    ./zentrazo --check
 
-No installation required. To add a launcher and the .igz/.skp icons,
-edit the Exec= line of ingetrazo.desktop to this folder's path and copy
+No installation required. To add a launcher and the .ztz/.skp icons,
+edit the Exec= line of zentrazo.desktop to this folder's path and copy
 it to ~/.local/share/applications/.
 
 Prefer the AppImage from the same release if your distro has FUSE.
 TXT
-tar -C "$WORK" -czf "$TARBALL" "IngeTrazo-$VERSION"
+tar -C "$WORK" -czf "$TARBALL" "Zentrazo-$VERSION"
 printf '%s  (%s)\n' "$TARBALL" "$(du -h "$TARBALL" | cut -f1)"
 
 echo "==> AppDir"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/applications" \
          "$APPDIR/usr/share/icons/hicolor/256x256/apps" \
          "$APPDIR/usr/share/metainfo"
-cp -a "$WORK/pyi/ingetrazo/." "$APPDIR/usr/bin/"
+cp -a "$WORK/pyi/zentrazo/." "$APPDIR/usr/bin/"
 
 # AppImage wants the icon and desktop file at the AppDir root as well.
-cp resources/icons/ingetrazo_256.png \
-   "$APPDIR/usr/share/icons/hicolor/256x256/apps/ingetrazo.png"
-cp resources/icons/ingetrazo_256.png "$APPDIR/ingetrazo.png"
-sed 's|^Exec=.*|Exec=ingetrazo %f|; s|^Icon=.*|Icon=ingetrazo|' \
-    packaging/ingetrazo.desktop > "$APPDIR/usr/share/applications/ingetrazo.desktop"
-cp "$APPDIR/usr/share/applications/ingetrazo.desktop" "$APPDIR/ingetrazo.desktop"
+cp resources/icons/zentrazo_256.png \
+   "$APPDIR/usr/share/icons/hicolor/256x256/apps/zentrazo.png"
+cp resources/icons/zentrazo_256.png "$APPDIR/zentrazo.png"
+sed 's|^Exec=.*|Exec=zentrazo %f|; s|^Icon=.*|Icon=zentrazo|' \
+    packaging/zentrazo.desktop > "$APPDIR/usr/share/applications/zentrazo.desktop"
+cp "$APPDIR/usr/share/applications/zentrazo.desktop" "$APPDIR/zentrazo.desktop"
 
 # AppRun: keep the launcher tiny and let Qt find its own plugins, which the
 # PyInstaller bundle already lays out next to the binary.
@@ -102,7 +102,7 @@ HERE=$(dirname "$(readlink -f "$0")")
 # purpose — so it stops scanning the host's. What that gives up is gvfs,
 # which was already failing to load here for the very same reason.
 export GIO_MODULE_DIR="$HERE/usr/lib/gio/modules"
-exec "$HERE/usr/bin/ingetrazo" "$@"
+exec "$HERE/usr/bin/zentrazo" "$@"
 SH
 chmod +x "$APPDIR/AppRun"
 

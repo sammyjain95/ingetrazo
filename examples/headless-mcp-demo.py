@@ -8,7 +8,7 @@ CI runner does, played by a small script.
 (from the IngeTrazo folder; the output defaults to ``headless-demo/``). It
 starts the MCP server in its one-command form
 
-    scripts/ingetrazo_mcp.py --headless --allow-save --save-format json
+    scripts/zentrazo_mcp.py --headless --allow-save --save-format json
                              --allow-shutdown
 
 which starts an IngeTrazo of its own with no window, and then speaks MCP
@@ -40,7 +40,7 @@ class McpClient:
     def __init__(self, *server_args: str) -> None:
         env = {k: v for k, v in os.environ.items() if k != "QT_QPA_PLATFORM"}
         self.proc = subprocess.Popen(
-            [sys.executable, str(ROOT / "scripts" / "ingetrazo_mcp.py"),
+            [sys.executable, str(ROOT / "scripts" / "zentrazo_mcp.py"),
              *server_args],
             cwd=str(ROOT), env=env, stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE)

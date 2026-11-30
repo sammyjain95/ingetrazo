@@ -163,7 +163,7 @@ def _matrix_text(m) -> str:
     return " ".join(f"{c:.9g}" for c in rows)
 
 
-def save_dae(scene, path, project_name: str = "IngeTrazo model") -> None:
+def save_dae(scene, path, project_name: str = "Zentrazo model") -> None:
     """Write the scene as a COLLADA (``.dae``) file at ``path``, with its
     texture images copied next to it.
 
@@ -494,7 +494,7 @@ def save_dae(scene, path, project_name: str = "IngeTrazo model") -> None:
     out.append('<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" '
                'version="1.4.1">')
     out.append("<asset>")
-    out.append("<contributor><authoring_tool>IngeTrazo</authoring_tool>"
+    out.append("<contributor><authoring_tool>Zentrazo</authoring_tool>"
                "</contributor>")
     out.append(f"<created>{now}</created><modified>{now}</modified>")
     geo = geolocation(scene)

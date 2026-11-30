@@ -41,7 +41,7 @@
   move it is re-sorted to match the tree from top to bottom — in each folder
   its subfolders first, then its own sheets — so the sheet tabs, the PDF and
   `{hoja}` numbering always follow what the explorer shows.
-- **Saving (.igz):** folders and the two fields are written only when they
+- **Saving (.ztz):** folders and the two fields are written only when they
   differ from the default. Old files open unchanged; files without folders
   save exactly as before. Details in the next section.
 
@@ -55,9 +55,9 @@ folders too:
 | Save | `formats/igz.py`, `save` payload | a new key `sheet_folders` (list of `{id, name, parent_id, expanded}`), written only when there are folders. Each sheet's `to_dict` adds `folder_id` (only when inside a folder) and `print_in_all` (only when `False`). |
 | Open | `formats/igz.py`, load | reads `sheet_folders` (missing → no folders), and `Composicion.from_dict` reads the two fields (missing → top level, printed). |
 | New document / reset | `Scene.clear()` and the "is the document empty" check in `core/scene.py` | folders are cleared with the sheets and count as content. |
-| Autosave and crash recovery | `core/autosave.py` | goes through the same `.igz` save/load, so nothing extra — covered by a test. |
+| Autosave and crash recovery | `core/autosave.py` | goes through the same `.ztz` save/load, so nothing extra — covered by a test. |
 | Import into an open document | `SnapshotImport` in `core/history.py` | no importer brings another file's sheets today; this command's guard (what it adds is undone, a failed import leaves nothing behind) now covers folders as it covers sheets. |
-| Older IngeTrazo opening a newer file | — | it ignores the unknown key and fields: the sheets open, flat and all printed. Nothing is lost on its side, but saving there drops the folders. |
+| Older Zentrazo opening a newer file | — | it ignores the unknown key and fields: the sheets open, flat and all printed. Nothing is lost on its side, but saving there drops the folders. |
 
 **Repairs on load, so a damaged or hand-edited file still opens:**
 
@@ -219,7 +219,7 @@ its row in any of the languages.
 
 - folders, flags and the order sync; undo/redo of every command; deleting a
   folder moves its contents one level up;
-- `.igz` round trip, old files, the repairs, New document, autosave;
+- `.ztz` round trip, old files, the repairs, New document, autosave;
 - an import's guard covers folders.
 
 `tests/test_sheet_browser.py` — the Sheets page:

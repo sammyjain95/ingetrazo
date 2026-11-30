@@ -43,7 +43,7 @@ where they are exact (see M7).
    same for the object's lifetime.
 3. **`Tag = 'IngeTrazo'` on every element.** `Tag` is the element's mark
    (e.g. "W-12", "P3"). For `IfcSpace` that slot is `LongName`, so every
-   space is called "IngeTrazo".
+   space is called "Zentrazo".
 4. **`IfcQuantityWeight` without a mass unit.** The unit assignment has
    length, area and volume only, so the rebar weight has no defined unit.
 
@@ -242,7 +242,7 @@ versions and ARM). The table removes the main weakness of the
 hand-written writer: attribute positions counted by hand (`_ATTR_COUNT`).
 ifcopenshell stays a **dev/test dependency** that checks our output.
 
-**Licensing (checked 2026-10-27).** IngeTrazo is GPL-3.0. buildingSMART
+**Licensing (checked 2026-10-27).** Zentrazo is GPL-3.0. buildingSMART
 publishes the formal IFC releases (EXPRESS schema, pset templates) under
 **CC BY-ND 4.0**. The repository notice also says the material may be "used
 in software development, or translated into another computer language,
@@ -275,7 +275,7 @@ This is an engineering reading, not legal advice.
 - `.igz` gains a `bim` section (the registry). The format version goes up.
   The loader migrates old `{"id","class","name"}` tags: one BimObject per
   old id or tagged group, with fresh GUIDs that are stable from then on.
-  Old IngeTrazo versions reading a new file lose the tags (acceptable,
+  Old Zentrazo versions reading a new file lose the tags (acceptable,
   document it), or we keep writing the legacy dict for one release.
 - Every registry edit is a `History` command (retag, set property, assign
   storey…), like geometry edits. Tags already survive undo; properties must
@@ -322,7 +322,7 @@ IngePresupuestos.
    version. The file name is escaped like any IFC string (a name with `ñ`
    used to abort the export with `UnicodeEncodeError`).
    `IfcOwnerHistory` + `IfcApplication` **moved to M4**: a valid
-   `IfcPerson` needs a name, and IngeTrazo has no author setting yet.
+   `IfcPerson` needs a name, and Zentrazo has no author setting yet.
    Inventing one, or writing the OS login into a file that gets shared, is
    worse than the optional attribute left empty.
 4. `Body` sub-context.
@@ -380,7 +380,7 @@ riskiest step, so it lands alone.
    `IfcOwnerHistory` + `IfcPersonAndOrganization` + `IfcApplication`.
 
 ### M5 — Materials, styles, layers, classification
-1. `IfcMaterial` from the IngeTrazo material; layer sets for walls/slabs
+1. `IfcMaterial` from the Zentrazo material; layer sets for walls/slabs
    (thickness measured, as with `Width` today).
 2. `IfcStyledItem` colours.
 3. `IfcPresentationLayerAssignment` from layers.

@@ -48,7 +48,7 @@ Untuk membuat ulang dokumen, jalankan dari folder utama IngeTrazo:
 python examples/pestanas-prueba.py
 ```
 
-## IngeTrazo tanpa jendela, lewat MCP
+## Zentrazo tanpa jendela, lewat MCP
 
 `headless-mcp-demo.py` melakukan apa yang dilakukan agen AI di runner CI,
 tanpa ada orang di depan layar: menjalankan server MCP dengan IngeTrazo

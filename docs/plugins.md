@@ -1,10 +1,10 @@
-# Writing an IngeTrazo plugin
+# Writing an Zentrazo plugin
 
 The plugin API is **not stable yet** — expect breaking changes during the
 0.x series.
 
 A plugin is a Python file (or a package directory) that defines one or more
-tools. Drop it in either of the two places IngeTrazo scans at startup:
+tools. Drop it in either of the two places Zentrazo scans at startup:
 
 - `<app>/plugins/` — plugins bundled with the application (read-only in an
   installed build);
@@ -38,7 +38,7 @@ class HelloTool(Tool):
 
 Rules of the road:
 
-- **A broken plugin cannot break IngeTrazo.** If your file raises on import
+- **A broken plugin cannot break Zentrazo.** If your file raises on import
   or your tool raises in its constructor, the app still starts; the menu
   shows a disabled `⚠ name (load error)` entry with the exception in its
   tooltip, and the full traceback goes to the `ingetrazo.plugins` logger.
@@ -148,7 +148,7 @@ def setup(app):
     app.window, app.viewport, app.scene
 
     # Data IN THE DOCUMENT: one JSON-safe value per plugin, saved in the
-    # .igz, reset by New/Open. Each set is one undo step.
+    # .ztz, reset by New/Open. Each set is one undo step.
     data = app.document_data(default={})
     app.set_document_data({"levels": [...]})
     app.on_document_changed(refresh)      # edits, undo, New, Open, tab switch
@@ -159,7 +159,7 @@ def setup(app):
     # user may hide it there); `name` tells apart several panels of one
     # extension, `panel=` puts several extensions in ONE tab. The tabs show
     # only an icon (the name is their tooltip and heads the panel): `icon=`
-    # takes a QIcon or one of IngeTrazo's drawn icons by key, which follows
+    # takes a QIcon or one of Zentrazo's drawn icons by key, which follows
     # the theme; without it, the tab shows the name's initial.
     dock = app.add_panel("Levels", my_widget, icon="panel_levels")
     # A panel few users need open all the time: closed the first time,
@@ -185,7 +185,7 @@ def setup(app):
         if app.key in (group.ext or {}) else None)
 
     # Parameters of YOUR container groups (a parametric window, a stair):
-    # group.ext[app.key] — kept with copies, saved in the .igz, and apart
+    # group.ext[app.key] — kept with copies, saved in the .ztz, and apart
     # from group.ifc, which the BIM panel replaces when it retags.
     group.ext = {app.key: {"rows": 2, "cols": 3}}
 
@@ -194,11 +194,11 @@ def setup(app):
     app.add_menu_action("Levels…", lambda: app.show_panel(dock), "Ctrl+Shift+L",
                         tip="Show the levels of the building.")
 
-    # Another .igz as ONE component, with no file dialog: it follows the
+    # Another .ztz as ONE component, with no file dialog: it follows the
     # mouse and a click drops it, or `at=` puts its origin at a point now
     # (one undo step). Returns the component; None = no geometry.
-    app.import_igz("/path/to/bench.igz")
-    comp = app.import_igz("/path/to/bench.igz", at=(4.0, 2.0, 0.0))
+    app.import_igz("/path/to/bench.ztz")
+    comp = app.import_igz("/path/to/bench.ztz", at=(4.0, 2.0, 0.0))
 
     # Drawn with a QPainter over every frame, whatever the active tool;
     # world points (metres) to pixels, thousands at a time:
@@ -278,7 +278,7 @@ do not create a new `ExtensionApp` and restore the layout on every command.
 ### Managing community extensions
 
 **Extensions ▸ Manage extensions…** reads the community catalog from
-[`ingetrazo-extensions`](https://github.com/ingelibre/ingetrazo-extensions),
+[`zentrazo-extensions`](https://github.com/ingelibre/ingetrazo-extensions),
 downloads individual Python files or ZIP packages, and installs them in the
 per-user plugins directory. The manager separates browsing from the list of
 installed catalog extensions; both views support text and tag filtering.
@@ -288,22 +288,22 @@ last valid cache remains usable and its refresh time is shown. Catalog sorting
 includes name, reviewed status, installed state, and available updates; sorting
 by update date is available only when the catalog supplies per-extension
 dates. The manager shows installed and available versions for updates, and
-warns when an extension's tested IngeTrazo version is substantially older.
+warns when an extension's tested Zentrazo version is substantially older.
 Each entry shows its license and links to the author's repository before
 installation. Entries not in the maintainer-reviewed hash list are labelled
 as Community; assume that exact catalog version has not been reviewed by an
-IngeTrazo maintainer.
-Extensions requiring a newer IngeTrazo version cannot be installed or enabled.
+Zentrazo maintainer.
+Extensions requiring a newer Zentrazo version cannot be installed or enabled.
 
 Each download is checked against the catalog's SHA-256 before it is installed.
 The manager marks an extension as reviewed only when its hash matches the
 maintainer's entry in `reviewed.toml`.
 
 Use **Sources…** to add more catalogs or local folders; these choices are
-stored in the current user's IngeTrazo settings. A catalog source is an HTTPS
+stored in the current user's Zentrazo settings. A catalog source is an HTTPS
 URL to a format-1 `catalog.json` file. It uses the same fields as the community
 catalog, and package downloads must also use HTTPS. Custom catalogs are not
-treated as reviewed by IngeTrazo, even if they publish their own review list.
+treated as reviewed by Zentrazo, even if they publish their own review list.
 
 A local folder can contain a format-1 `catalog.json` whose `download` values
 are relative paths to package files or folders inside that source directory.
@@ -320,7 +320,7 @@ Local package files are limited to 64 MiB; package folders are limited to
 Installed catalog extensions can be updated, enabled, disabled, or uninstalled
 from the manager. Update availability is shown as soon as the catalog is
 loaded; extension package files are downloaded only after choosing Download or
-Update. These changes take effect after restarting IngeTrazo because
+Update. These changes take effect after restarting Zentrazo because
 extensions register tools and UI during startup. Extensions are Python code:
 install only extensions whose source and publisher you trust. The checksum
 detects content that differs from the catalog; it is not a sandbox or a
@@ -328,7 +328,7 @@ guarantee that code is safe.
 
 If an installed extension fails to load at startup, its manager entry shows
 the load error and offers actions to disable it, open its folder, and open
-IngeTrazo's log folder for the full traceback.
+Zentrazo's log folder for the full traceback.
 
 ### Reusable resources and libraries
 
@@ -337,7 +337,7 @@ This only adds to API 2: to know whether the running build has it, test
 
 Extensions may register their own reusable resource types without teaching
 the core what those resources mean. The extension owns the schema and payload;
-IngeTrazo owns discovery, namespacing, libraries, dependency resolution,
+Zentrazo owns discovery, namespacing, libraries, dependency resolution,
 search and portable bundle transport.
 
 The public entry points on `ExtensionApp` are:
@@ -383,10 +383,10 @@ and opens the image in a window).
 
 ### A document type of its own, and workspaces (API 2)
 
-**Provisional while IngeTrazo is 0.x:** this protocol (`add_file_opener`,
+**Provisional while Zentrazo is 0.x:** this protocol (`add_file_opener`,
 `enter_workspace`/`leave_workspace`, the `workspace` object's shape) may
 still change in a later 0.x release without a major-version bump. Pin to
-a specific IngeTrazo version if you rely on it.
+a specific Zentrazo version if you rely on it.
 
 A bigger extension may have documents of its own — a CAM job, say, with
 its drawing on the stock and its operations:
@@ -399,8 +399,8 @@ def setup(app):
 
     # Files ending in .xyz are this extension's: opened from Open Recent,
     # the command line or a double-click, they go to open_job(path) (True
-    # when it opened). The file dialog stays IngeTrazo's own; offer an
-    # «Open…» in the extension's panel. A core suffix (.igz, .dae, .skp,
+    # when it opened). The file dialog stays Zentrazo's own; offer an
+    # «Open…» in the extension's panel. A core suffix (.ztz, .dae, .skp,
     # .dxf, .dwg, .obj, .stl, .glb), or one another extension already
     # claimed, is refused — logged, not raised.
     app.add_file_opener(".xyz", open_job)
@@ -413,7 +413,7 @@ title, the unsaved-changes prompts and quitting go to the workspace, the
 model's autosave pauses, and only the tools in `workspace.allowed_tools`
 (`None` = all) can be picked; placing a component uses the key
 `place_group`. `leave_workspace()` brings the model back
-exactly as it was; opening an `.igz` does so first. The workspace object
+exactly as it was; opening a `.ztz` does so first. The workspace object
 provides `scene`, `history`, `title()`, `is_dirty()`, `save()`,
 `save_as()` and `confirm_leave()` (True when it may go: saved, discarded,
 or nothing to lose); optionally `new()`, `open()`, `allowed_tools`,

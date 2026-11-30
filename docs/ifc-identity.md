@@ -7,7 +7,7 @@ same wall appear to downstream revision tools as a different object.
 ## Behavior
 
 - A document has an IFC UUID namespace, stored as `scene.ifc_namespace` in
-  `.igz`. New documents get different namespaces; Save As retains identity.
+  `.ztz`. New documents get different namespaces; Save As retains identity.
 - Tagged groups use their persistent placement `uid`. Copies and inserted
   documents get new placement IDs; moving, renaming, nesting or making a
   group unique preserves its ID.
@@ -24,7 +24,7 @@ same wall appear to downstream revision tools as a different object.
 
 ## Compatibility and boundaries
 
-No dependency or `.igz` format-version change is required. Added keys are
+No dependency or `.ztz` format-version change is required. Added keys are
 ignored by older readers. A legacy file without a namespace gets one from
 its content, independent of its path: up to 64 MB, and for any plain-JSON
 document, from the file's SHA-256 digest (the 0.6.3 key); a larger ZIP
@@ -65,7 +65,7 @@ Windows, Python 3.13.5, PySide6/Qt 6.11.3, IfcOpenShell 0.9.0.post1.
 - **32 passed** in a temporary merge with the Turkish contribution
   (`5eea8af`): identity scenarios plus Turkish workspace/localization tests.
   The two contributions merge without conflicts.
-- Nineteen new identity scenarios cover repeated exports, `.igz` round
+- Nineteen new identity scenarios cover repeated exports, `.ztz` round
   trips, binary geometry, independent copies, metadata edits, partial
   retagging, legacy migration, insertions, collisions and GUID encoding.
 - A 4 × 0.25 × 2.6 m wall kept all **11 IfcRoot GlobalIds** across two

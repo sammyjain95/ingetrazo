@@ -8,7 +8,7 @@
 > only. Where the sections below say "the oracle", they mean the reference
 > output the reader was validated against at the time.
 
-IngeTrazo aims to open **any** `.skp` (old → recent). This document describes
+Zentrazo aims to open **any** `.skp` (old → recent). This document describes
 the single seam that decouples the app from *how* a `.skp` is read.
 
 ## Backends
@@ -41,7 +41,7 @@ store map — no ZIP, no `model.dat`. Our fork adds
 `openskp/legacy.py`: a full walker (materials + textures, layers,
 half-edge kernel, definitions/instances/groups, face-camera flags, UV
 matrices, dims/texts/guides/section planes) that emits the same
-`full_parse()` dict, so `SkpFile.parse()` and the whole IngeTrazo seam
+`full_parse()` dict, so `SkpFile.parse()` and the whole Zentrazo seam
 work unchanged. Validated: exact face/edge/area/bbox parity on five
 user models against their VFF (2021+) re-saves; `skp_diff`
 fingerprints identical through `apply_payload` (incl. materials and
@@ -83,7 +83,7 @@ Isolated so `import openskp` is lazy. OpenSKP 0.2.0 model (by introspection):
   first = outer, rest = holes; `sense` 1 walks `v1→v2`.
 - `Instance(matrix[13], ref_idx→def id, children)` — 3×3 row-major + translation.
 
-The .skp format is **inches, Z-up** (same up axis as IngeTrazo) → scale ×0.0254, no
+The .skp format is **inches, Z-up** (same up axis as Zentrazo) → scale ×0.0254, no
 axis swap. The instance tree is flattened to world-space polygons (reference
 geometry, one group). Enable/disable via `_OpenSkpBackend` in `formats/skp.py`.
 
@@ -107,14 +107,14 @@ of the 2022 version):
   *File ▸ Import ▸ Clear imported texture cache…* — so importing never creates
   a folder next to the user's `.skp` (it used to write `<stem>/` there, the
   usual COLLADA-export convention). Saving the document copies those
-  images **into** the `.igz` container (`formats/igz.py`), which is what makes
+  images **into** the `.ztz` container (`formats/igz.py`), which is what makes
   it portable; the cache is disposable and re-fills on open. It maps them with
-  IngeTrazo's planar
+  Zentrazo's planar
   projection at the material's real tile size. Measured: **18/18 materials and
   2/2 textures — exact parity with the oracle**; those rows no longer appear
   in the diff.
   Until the PRs ship on PyPI, install from the integration branch:
-  `pip install git+https://github.com/tuxiasumari/openskp@ingetrazo#subdirectory=packages/python`
+  `pip install git+https://github.com/tuxiasumari/openskp@zentrazo#subdirectory=packages/python`
   (branch `ingetrazo` = upstream `main` + both PR branches merged). With PyPI
   0.2.0 (no joins) faces import uncoloured.
 - ✅ **"~5–9% skipped faces" — resolved: it was a measurement artefact, not

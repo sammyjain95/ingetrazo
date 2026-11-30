@@ -177,6 +177,6 @@ independent paint and restore automatic coloring. An automatically colored edge 
 calculated color. Painting supports Undo and Redo. Switching to All same or By axis preserves
 the assigned materials so that switching back restores them.
 
-Styles are stored in `.igz` documents, saved views and the user style library. Independent edge
+Styles are stored in `.ztz` documents, saved views and the user style library. Independent edge
 materials travel with documents, copies, pasted geometry and split edges. They also appear in
 the **In the model** material list and participate in material renaming and recoloring.

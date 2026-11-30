@@ -37,7 +37,7 @@ también para probar las distribuciones de vistas. Es el que sigue el manual
 `pestanas-prueba.py` (`python examples/pestanas-prueba.py` desde la carpeta
 de IngeTrazo).
 
-## IngeTrazo sin ventana, por MCP
+## Zentrazo sin ventana, por MCP
 
 `headless-mcp-demo.py` — hace lo que haría un agente de IA en un runner de
 CI, sin nadie delante de la pantalla: arranca el servidor MCP con un

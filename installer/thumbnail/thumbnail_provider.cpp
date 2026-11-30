@@ -3,7 +3,7 @@
 //
 // The picture of an .igz in the Windows file manager and in the open and
 // save dialogs: a shell thumbnail handler (IThumbnailProvider, initialised
-// with a stream) that hands Windows the thumbnail.png IngeTrazo stores in
+// with a stream) that hands Windows the thumbnail.png Zentrazo stores in
 // the document when it saves it (formats/igz.py, views/document_thumbnail.py).
 //
 // - It reads ONE member of the ZIP container and never the model: the end
@@ -19,8 +19,8 @@
 //   failure here never takes the file manager down with it.
 //
 // Built by build.cmd (MSVC, static runtime: the host process does not see
-// the libraries inside the IngeTrazo folder). Registered by the installer
-// (installer/ingetrazo.iss) under the IngeTrazo.Document ProgID.
+// the libraries inside the Zentrazo folder). Registered by the installer
+// (installer/zentrazo.iss) under the Zentrazo.Document ProgID.
 
 #include <windows.h>
 #include <shlwapi.h>
@@ -39,13 +39,13 @@
 
 // {78547A98-072B-4C96-98A2-EFE80F7C48FA} — never change it: the installer
 // registers this CLSID, and an upgrade must find the same one.
-static const CLSID CLSID_IgzThumbnailProvider = {
+static const CLSID CLSID_ZtzThumbnailProvider = {
     0x78547a98, 0x072b, 0x4c96, {0x98, 0xa2, 0xef, 0xe8, 0x0f, 0x7c, 0x48, 0xfa}};
 
 static long g_objects = 0;
 static long g_locks = 0;
 
-namespace igz {
+namespace ztz {
 
 constexpr uint32_t kEndSig = 0x06054b50;        // end of central directory
 constexpr uint32_t kZip64LocatorSig = 0x07064b50;
@@ -166,7 +166,7 @@ HRESULT ReadPicture(IStream* s, std::vector<BYTE>& out) {
                 }
                 i += 4 + size_t(len);
             }
-            // Stored only: IngeTrazo never deflates the picture.
+            // Stored only: Zentrazo never deflates the picture.
             if (method != 0 || packed != plain || plain < sizeof kPngMagic ||
                 plain > kMaxPicture)
                 return E_FAIL;
@@ -261,7 +261,7 @@ HRESULT Decode(const std::vector<BYTE>& png, UINT cx, HBITMAP* bitmap) {
     return hr;
 }
 
-}  // namespace igz
+}  // namespace ztz
 
 class ThumbnailProvider final : public IInitializeWithStream, public IThumbnailProvider {
 public:
@@ -297,8 +297,8 @@ public:
         *alpha = WTSAT_UNKNOWN;
         if (!stream_) return E_UNEXPECTED;
         std::vector<BYTE> png;
-        HRESULT hr = igz::ReadPicture(stream_, png);
-        if (SUCCEEDED(hr)) hr = igz::Decode(png, cx, bitmap);
+        HRESULT hr = ztz::ReadPicture(stream_, png);
+        if (SUCCEEDED(hr)) hr = ztz::Decode(png, cx, bitmap);
         if (SUCCEEDED(hr)) *alpha = WTSAT_ARGB;
         return hr;
     }
@@ -348,7 +348,7 @@ static ClassFactory g_factory;
 STDAPI DllGetClassObject(REFCLSID clsid, REFIID riid, void** ppv) {
     if (!ppv) return E_POINTER;
     *ppv = nullptr;
-    if (!IsEqualCLSID(clsid, CLSID_IgzThumbnailProvider)) return CLASS_E_CLASSNOTAVAILABLE;
+    if (!IsEqualCLSID(clsid, CLSID_ZtzThumbnailProvider)) return CLASS_E_CLASSNOTAVAILABLE;
     return g_factory.QueryInterface(riid, ppv);
 }
 
