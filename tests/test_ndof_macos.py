@@ -110,7 +110,7 @@ def test_macos_registration_abi_and_cleanup(driver):
     assert state.buttons.offset == 44
     assert owner.start() and owner.backend_name == "3Dconnexion (macOS)"
     assert ("handlers", True) in lib.calls
-    assert ("register", ndof_macos.MANUAL_CLIENT, b"\x09IngeTrazo", 1, 0x3FFF) in lib.calls
+    assert ("register", ndof_macos.MANUAL_CLIENT, b"\x08Zentrazo", 1, 0x3FFF) in lib.calls
     assert ("buttons", 42, 0xFFFFFFFF) in lib.calls
     assert lib.RegisterConnexionClient.restype is ctypes.c_uint16
     assert lib.ConnexionClientControl.argtypes[-1] == ctypes.POINTER(ctypes.c_int32)

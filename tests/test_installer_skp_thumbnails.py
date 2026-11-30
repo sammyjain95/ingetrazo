@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-ISS = Path(__file__).resolve().parent.parent / "installer" / "ingetrazo.iss"
+ISS = Path(__file__).resolve().parent.parent / "installer" / "zentrazo.iss"
 THUMBNAIL_PROVIDER = "{E357FCCD-A995-4576-B01F-234630154E96}"
 
 
@@ -35,7 +35,7 @@ def test_app_id_is_unchanged():
 def test_skp_progid_key_is_still_deleted_on_uninstall():
     entries = _section("Registry").replace("\\\n", " ").splitlines()
     entry = next(line for line in entries
-                 if r'Subkey: "Software\Classes\IngeTrazo.skp";' in line)
+                 if r'Subkey: "Software\Classes\Zentrazo.skp";' in line)
     assert "uninsdeletekey" in entry
 
 
@@ -52,7 +52,7 @@ def test_thumbnail_handler_is_copied_to_the_skp_progid():
     assert THUMBNAIL_PROVIDER in code
     write = next(line for line in code.splitlines() if "RegWriteStringValue" in line)
     assert "HKA" in write and "SkpProgId" in write
-    assert "SkpProgId = 'IngeTrazo.skp'" in code
+    assert "SkpProgId = 'Zentrazo.skp'" in code
 
 
 def test_handler_is_searched_in_progid_extension_and_system_associations():

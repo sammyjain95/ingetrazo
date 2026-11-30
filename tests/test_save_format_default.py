@@ -36,7 +36,7 @@ def _scene():
     return scene
 
 
-def test_the_default_save_format_is_the_igz_of_always(tmp_path,
+def test_the_default_save_format_is_the_ztz_of_always(tmp_path,
                                                       monkeypatch):
     from PySide6.QtWidgets import QApplication
     QApplication.instance() or QApplication([])
@@ -48,7 +48,7 @@ def test_the_default_save_format_is_the_igz_of_always(tmp_path,
     win = mw.MainWindow()
     try:
         assert win.save_format() == "auto"
-        out = tmp_path / "casa.igz"
+        out = tmp_path / "casa.ztz"
         stats = win.write_document(out)
         assert stats["format"] == "auto"
         raw = out.read_bytes()
@@ -73,7 +73,7 @@ def test_the_default_save_format_is_the_igz_of_always(tmp_path,
 def test_a_picture_goes_into_the_container_never_into_plain_json(tmp_path):
     from formats import igz
     png = _png()
-    auto = tmp_path / "auto.igz"
+    auto = tmp_path / "auto.ztz"
     igz.save_scene(_scene(), auto, thumbnail=png)
     assert auto.read_bytes()[:4] == b"PK\x03\x04"
     assert igz.read_thumbnail(auto) == png

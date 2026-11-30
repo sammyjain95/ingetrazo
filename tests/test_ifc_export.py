@@ -225,7 +225,7 @@ def test_header_units_and_context(tmp_path):
     text = p.read_text()
     assert ("FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');"
             in text)
-    assert f"'IngeTrazo {__version__}'" in text
+    assert f"'Zentrazo {__version__}'" in text
     assert r"'muro_\X2\00F1\X0\.ifc'" in text
     assert "IFCSIUNIT(*,.MASSUNIT.,.KILO.,.GRAM.);" in text
     assert "IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.);" in text

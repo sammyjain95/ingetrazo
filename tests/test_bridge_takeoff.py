@@ -115,7 +115,7 @@ def test_the_takeoff_is_the_ifc_export(tmp_path):
     # empty object is not exported.
     assert len(data["elements"]) == 12
     assert data["schema"] == "inge-takeoff" and data["version"] == 1
-    assert data["source"] == {"app": "IngeTrazo", "document": "",
+    assert data["source"] == {"app": "Zentrazo", "document": "",
                               "namespace": scene.ifc_namespace}
     assert all(set(e) == {"global_id", "ifc_class", "name", "type", "storey",
                           "layer", "material", "quantities", "metrado"}

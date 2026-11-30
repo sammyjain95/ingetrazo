@@ -445,7 +445,7 @@ def test_mcp_client_waits_longer_than_the_bridge(monkeypatch):
     import importlib.util
     from pathlib import Path
     from plugins.ai_bridge import call_timeout
-    script = Path(__file__).resolve().parents[1] / "scripts" / "ingetrazo_mcp.py"
+    script = Path(__file__).resolve().parents[1] / "scripts" / "zentrazo_mcp.py"
     for value in (None, "900"):
         if value is None:
             monkeypatch.delenv("INGETRAZO_AI_TIMEOUT", raising=False)

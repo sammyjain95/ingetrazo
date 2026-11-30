@@ -163,10 +163,10 @@ def test_a_long_archive_comment_and_zip64(check, tmp_path):
 
 def test_the_extension_and_the_app_name_the_same_type():
     plist = (SRC / "Info.plist").read_text()
-    spec = (ROOT / "ingetrazo.spec").read_text()
+    spec = (ROOT / "zentrazo.spec").read_text()
     supported = re.findall(
         r"<key>QLSupportedContentTypes</key>\s*<array>\s*<string>([^<]+)",
         plist)
-    assert supported == ["com.ingetrazo.igz"]
-    assert "'UTTypeIdentifier': 'com.ingetrazo.igz'" in spec
-    assert "'LSItemContentTypes': ['com.ingetrazo.igz']" in spec
+    assert supported == ["com.zentrazo.igz"]
+    assert "'UTTypeIdentifier': 'com.zentrazo.igz'" in spec
+    assert "'LSItemContentTypes': ['com.zentrazo.igz']" in spec

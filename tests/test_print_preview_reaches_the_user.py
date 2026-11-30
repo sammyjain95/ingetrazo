@@ -26,7 +26,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 # runner — never assume the folder above it holds an ``app`` (it does not
 # there, and the v0.4.7 gate fell on exactly that).
 MANIFEST = (Path(__file__).resolve().parents[1]
-            / "packaging/flatpak/com.ingetrazo.IngeTrazo.yml")
+            / "packaging/flatpak/com.zentrazo.Zentrazo.yml")
 
 
 def _trimmed_modules() -> set[str]:

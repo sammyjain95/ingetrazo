@@ -193,7 +193,7 @@ def test_load_failure_is_actionable(cocoa, monkeypatch, tmp_path):
 
     monkeypatch.setattr(fix.ctypes, "CDLL", load)
     with pytest.raises(RuntimeError,
-                       match="Rebuild IngeTrazo for this Mac.*incompatible architecture"):
+                       match="Rebuild Zentrazo for this Mac.*incompatible architecture"):
         fix.install_cocoa_accessibility_fix(cocoa)
     assert fix._library is None
     assert not fix._installed

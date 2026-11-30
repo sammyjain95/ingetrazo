@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""``ingetrazo_mcp.py --headless --open …``: one command for the MCP client.
+"""``zentrazo_mcp.py --headless --open …``: one command for the MCP client.
 The server starts a window-less IngeTrazo of its own, serves it, and ends
 with that IngeTrazo's exit code."""
 from __future__ import annotations
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "ingetrazo_mcp.py"
+SCRIPT = ROOT / "scripts" / "zentrazo_mcp.py"
 EXAMPLE = ROOT / "examples" / "capas-prueba.igz"
 
 
@@ -63,7 +63,7 @@ def test_open_save_shutdown_ends_with_0(tmp_path):
                    "json", "--allow-shutdown")
     try:
         init = _rpc(proc, 1, "initialize", {})
-        assert init["result"]["serverInfo"]["name"] == "ingetrazo"
+        assert init["result"]["serverInfo"]["name"] == "zentrazo"
         names = {t["name"] for t in _rpc(proc, 2, "tools/list")["result"][
             "tools"]}
         assert {"save_document", "shutdown", "export_view",

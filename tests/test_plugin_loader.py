@@ -90,7 +90,7 @@ def test_missing_directory_is_fine(tmp_path):
 def test_default_dirs_shape():
     dirs = plugin_dirs()
     assert dirs[0].name == "plugins"
-    assert user_plugins_dir().parts[-2:] == ("ingetrazo", "plugins")
+    assert user_plugins_dir().parts[-2:] == ("zentrazo", "plugins")
 
 
 # ---- Failure isolation (the app must always start) ------------------------
@@ -353,7 +353,7 @@ def test_load_error_names_newer_ingetrazo_when_catalogue_requires_it(
     (error,) = errors
     assert error.stem == "future_tool"
     assert error.error.startswith(
-        "Needs IngeTrazo 99.0.0 or newer — please update.")
+        "Needs Zentrazo 99.0.0 or newer — please update.")
     assert "ModuleNotFoundError" in error.error   # the raw error stays
 
 

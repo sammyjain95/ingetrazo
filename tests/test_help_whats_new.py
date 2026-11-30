@@ -61,7 +61,7 @@ def test_about_links_whats_new_beside_the_version():
 
 
 def test_whats_new_texts_translated_everywhere():
-    keys = (WHATS_NEW, "See what changed in each version of IngeTrazo.")
+    keys = (WHATS_NEW, "See what changed in each version of Zentrazo.")
     root = Path(__file__).resolve().parent.parent / "i18n"
     for f in sorted(root.glob("*.json")):
         if f.stem == "en":

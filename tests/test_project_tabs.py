@@ -192,12 +192,12 @@ def test_switching_drops_the_tool_and_leaves_the_group(win):
 def test_the_title_and_the_tab_mark_follow_the_front(win, tmp_path):
     path = _igz(tmp_path, "casa.igz")
     win.open_path(path)
-    assert win.windowTitle() == "IngeTrazo — casa.igz"
+    assert win.windowTitle() == "Zentrazo — casa.igz"
     _edit(win)
     assert win.windowTitle().endswith(" *")
     assert win._project_tabs.tabs.tabText(0) == "casa.igz •"
     win._on_new()
-    assert win.windowTitle() == "IngeTrazo — Untitled"
+    assert win.windowTitle() == "Zentrazo — Untitled"
     # The background tab still says it has unsaved changes.
     assert win._project_tabs.tabs.tabText(0) == "casa.igz •"
 
@@ -474,9 +474,9 @@ def test_every_untitled_slot_is_offered_back(win, monkeypatch, tmp_path):
 
 def test_the_classic_slot_names_stay(tmp_path):
     from core import autosave
-    assert autosave.slot_for(None).name == "untitled.igz"
-    assert autosave.slot_for(None, untitled=1).name == "untitled.igz"
-    assert autosave.slot_for(None, untitled=3).name == "untitled-3.igz"
+    assert autosave.slot_for(None).name == "untitled.ztz"
+    assert autosave.slot_for(None, untitled=1).name == "untitled.ztz"
+    assert autosave.slot_for(None, untitled=3).name == "untitled-3.ztz"
 
 
 # ---- extensions ----------------------------------------------------------

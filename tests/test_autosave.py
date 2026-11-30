@@ -51,8 +51,8 @@ def test_slots_are_per_absolute_path():
     b = autosave.slot_for(Path("/otro/casa.igz"))
     assert a != b                       # same stem, different folder
     assert a == autosave.slot_for(Path("/proyectos/casa.igz"))
-    assert a.name.startswith("casa-") and a.suffix == ".igz"
-    assert autosave.slot_for(None).name == "untitled.igz"
+    assert a.name.startswith("casa-") and a.suffix == ".ztz"
+    assert autosave.slot_for(None).name == "untitled.ztz"
 
 
 def test_write_pending_clear_round_trip():
@@ -64,7 +64,7 @@ def test_write_pending_clear_round_trip():
     assert autosave.pending(doc) == slot
     assert autosave.pending(None) is None   # the untitled slot is separate
 
-    # The slot is a loadable .igz with the drawing in it.
+    # The slot is a loadable .ztz with the drawing in it.
     from formats import igz
     restored = Scene()
     igz.load_into(restored, slot)
@@ -113,6 +113,6 @@ def test_autosave_dir_follows_process_appdata_on_windows(tmp_path,
     monkeypatch.setattr(sys, "platform", "win32")
     monkeypatch.setenv("APPDATA", str(tmp_path / "Roaming"))
     d = _real_autosave_dir()
-    assert d == (tmp_path / "Roaming" / "IngeTrazo" / "IngeTrazo"
+    assert d == (tmp_path / "Roaming" / "Zentrazo" / "Zentrazo"
                  / "autosave")
     assert d.is_dir()

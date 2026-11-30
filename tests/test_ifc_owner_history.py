@@ -48,15 +48,15 @@ def _scene():
     return scene
 
 
-def test_every_rooted_entity_has_the_ingetrazo_owner_history(tmp_path):
+def test_every_rooted_entity_has_the_zentrazo_owner_history(tmp_path):
     path = tmp_path / 'owner.ifc'
     save_ifc(_scene(), path)
     model = ifcopenshell.open(str(path))
     histories = model.by_type('IfcOwnerHistory')
     assert len(histories) == 1
     application = histories[0].OwningApplication
-    assert (application.ApplicationFullName, application.Version) == ('IngeTrazo', __version__)
-    assert application.ApplicationDeveloper.Name == 'IngeTrazo'
+    assert (application.ApplicationFullName, application.Version) == ('Zentrazo', __version__)
+    assert application.ApplicationDeveloper.Name == 'Zentrazo'
     assert histories[0].CreationDate > 0
     roots = model.by_type('IfcRoot')
     kinds = {root.is_a() for root in roots}

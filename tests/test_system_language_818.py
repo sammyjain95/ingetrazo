@@ -111,7 +111,7 @@ class _Win(QWidget):
 def test_preferences_offers_the_system_language_first_and_by_default(prefs):
     dlg = PreferencesDialog(_Win())
     assert dlg._lang.itemData(0) == i18n.SYSTEM
-    assert dlg._lang.currentData() == i18n.SYSTEM     # nothing saved yet
+    assert dlg._lang.currentData() == "en"     # nothing saved yet: English
 
 
 def test_going_back_to_the_system_language_is_saved(prefs):
@@ -142,9 +142,9 @@ def test_pinning_another_language_over_the_system_one_asks_a_restart(prefs):
 @pytest.mark.parametrize("saved", [None, i18n.SYSTEM, "de"])
 def test_startup_resolves_the_saved_choice(saved, tmp_path, monkeypatch,
                                            system_is_french):
-    """main._init_language runs the same resolution as the menus: an
-    unset choice or "system" starts in the OS language, never crashes
-    nor activates a catalog literally named "system"."""
+    """main._init_language: an unset choice starts in English (the
+    Zentrazo default); "system" starts in the OS language; a pinned one
+    stays. Never crashes nor activates a catalog literally named "system"."""
     import main
     path = tmp_path / "start.ini"
     st = QSettings(str(path), QSettings.IniFormat)
@@ -158,7 +158,7 @@ def test_startup_resolves_the_saved_choice(saved, tmp_path, monkeypatch,
     before = i18n.current_language()
     try:
         main._init_language()
-        expected = "de" if saved == "de" else "fr"
+        expected = {"de": "de", i18n.SYSTEM: "fr"}.get(saved, "en")
         assert i18n.current_language() == expected
         assert installed == [expected]
     finally:
