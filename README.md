@@ -22,18 +22,6 @@ with its sister project [IngePresupuestos](https://ingepresupuestos.com).
 
 > *The name is the thesis: **trazar** — to trace, as you would by hand.*
 
-## Forked from IngeTrazo
-
-Zentrazo is a fork of [IngeTrazo](https://github.com/ingelibre/ingetrazo),
-a free 3D modeler created by **Marco Sumari Tellez**, civil engineer from
-Arequipa, Peru, and its contributors. The fork keeps the same code, the same
-GPL-3.0-or-later license and the same mission; only the name, the native
-document format (`.ztz`, replacing `.igz`) and the packaging identities
-have changed. Documents saved by IngeTrazo (`.igz`) still open in Zentrazo.
-Upstream development continues at
-[github.com/ingelibre/ingetrazo](https://github.com/ingelibre/ingetrazo);
-please report Zentrazo-specific issues to this fork's own tracker, and
-upstream issues upstream.
 
 ## Status
 
