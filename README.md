@@ -289,34 +289,3 @@ Help ▸ About; those who have given the most are marked with a ★ there.
 [GPL-3.0-or-later](LICENSE) — the same copyleft family as Blender, FreeCAD and
 PrusaSlicer. You are free to use, study, modify and redistribute Zentrazo,
 provided derivative works stay under the same license.
-
----
-
-## En español
-
-**Zentrazo** (zen + *trazo*) es un
-modelador 3D libre para arquitectura,
-ingeniería y diseño 3D, **hecho nativo para Linux** — donde casi no
-hay CAD para nuestra carrera ni para quien diseña en 3D. Es freeform en el núcleo (trazás lo que quieras,
-como dibujando a mano) con una capa **BIM opcional** planeada encima: taggeás la
-geometría como `IfcWall` / `IfcSlab` / `IfcColumn`, exportás a IFC y cerrás el
-loop **modelar → taggear → metrar → presupuestar** junto a
-[IngePresupuestos](https://ingepresupuestos.com).
-
-**Ya funciona de punta a punta:** dibujás (línea, rectángulo, círculo, arco,
-polígono), extruís con push/pull hermético grado-BIM, hacés muros con espesor
-(offset), movés, agrupás, pintás con colores y texturas, acotás, y exportás a
-STL/OBJ. **Abre archivos `.skp` de forma nativa** (con doble clic),
-de cualquier época (clásico 2013–2020 y actual 2021+), gracias a
-[OpenSKP](https://github.com/iamahsanmehmood/openskp). Guarda en formato
-nativo `.ztz` y sigue abriendo los `.igz` de IngeTrazo. En
-desarrollo temprano, respaldado por ~870 tests. Software libre GPL-3.0, hecho
-en Perú. Más en [docs/](docs/).
-
----
-
-*Zentrazo is a fork of IngeTrazo, an independent project, written from scratch and not affiliated
-with any other software vendor; the file formats it reads belong to their
-respective owners. Zentrazo es una bifurcación de IngeTrazo, un proyecto independiente, escrito desde cero y
-sin relación con otros fabricantes de software; los formatos de archivo que lee
-pertenecen a sus respectivos dueños.*
